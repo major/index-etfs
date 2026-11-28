@@ -356,6 +356,38 @@ def test_validate_count_rejects_empty_and_tiny_results() -> None:
     validate_count("iwm", 1800)
 
 
+def test_validate_count_uses_explicit_floor_for_volatile_small_subset() -> None:
+    """LIT accepts its explicit floor of six and fails closed below it."""
+    # Arrange
+    lit_actual_count = 6
+
+    # Act / Assert
+    validate_count("lit", lit_actual_count)
+    with pytest.raises(ValueError, match="expected at least 6"):
+        validate_count("lit", 5)
+    with pytest.raises(ValueError, match="zero rows"):
+        validate_count("lit", 0)
+
+
+def test_write_metadata_reports_lit_floor_without_changing_expectation(
+    tmp_path: Path,
+) -> None:
+    """LIT metadata publishes its six-row floor while SMH keeps the default floor."""
+    # Arrange
+    results = {"lit": 6, "smh": 25}
+
+    # Act
+    write_metadata(results, tmp_path)
+
+    # Assert
+    etfs = json.loads((tmp_path / "metadata" / "latest.json").read_text())["etfs"]
+    assert etfs["lit"]["count"] == 6
+    assert etfs["lit"]["expected_count"] == 7
+    assert etfs["lit"]["minimum_count"] == 6
+    assert etfs["smh"]["expected_count"] == 25
+    assert etfs["smh"]["minimum_count"] == 23
+
+
 @pytest.mark.parametrize(("symbol", "minimum"), [("smh", 23), ("gdx", 29)])
 def test_validate_count_vaneck_minimum_boundary(symbol: str, minimum: int) -> None:
     """Accept the 90% count threshold and reject the count immediately below."""
