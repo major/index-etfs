@@ -8,7 +8,7 @@ from datetime import UTC, datetime, timedelta
 
 import polars as pl
 
-from .http import fetch_bytes
+from ..http import fetch_bytes
 
 HOLDINGS_BASE_URL = "https://assets.globalxetfs.com/funds/holdings"
 USER_AGENT = "Mozilla/5.0 (compatible; index-etfs/1.0)"

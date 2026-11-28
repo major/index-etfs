@@ -5,7 +5,7 @@ import urllib.error
 from email.message import Message
 from unittest.mock import patch
 
-from index_etfs.sources import FIREFOX_HEADERS, read_url
+from index_etfs.providers._common import FIREFOX_HEADERS, read_url
 
 
 def test_read_url_recovers_from_transient_http_error() -> None:

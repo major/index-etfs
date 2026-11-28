@@ -5,7 +5,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.firsttrust import load_firsttrust_html
+from index_etfs.providers.firsttrust import load_firsttrust_html
 
 HOLDINGS_PAGE = """
 <html><body>
@@ -43,7 +43,7 @@ def test_load_firsttrust_html_selects_holdings_table_and_filters_identifiers() -
     """Keep US-style equity symbols from the rendered holdings table."""
     url = "https://example.com/holdings"
 
-    with patch("index_etfs.firsttrust.fetch_bytes", return_value=HOLDINGS_PAGE.encode()) as fetch:
+    with patch("index_etfs.providers.firsttrust.fetch_bytes", return_value=HOLDINGS_PAGE.encode()) as fetch:
         holdings = load_firsttrust_html(url)
 
     fetch.assert_called_once()
@@ -68,7 +68,7 @@ def test_load_firsttrust_html_selects_holdings_table_and_filters_identifiers() -
 def test_load_firsttrust_html_rejects_missing_holdings_schema(html: str) -> None:
     """Fail clearly if the page has no table with the required columns."""
     with (
-        patch("index_etfs.firsttrust.fetch_bytes", return_value=html.encode()),
+        patch("index_etfs.providers.firsttrust.fetch_bytes", return_value=html.encode()),
         pytest.raises(ValueError, match="required holdings table"),
     ):
         load_firsttrust_html("https://example.com/holdings")
@@ -78,7 +78,7 @@ def test_load_firsttrust_html_returns_typed_empty_frame_when_no_tickers_qualify(
     """Return a string-typed ticker column when every row is excluded."""
     html = HOLDINGS_PAGE.replace("AAPL", "$USD").replace("BRK/B", "ABC.FP").replace("XYZ.A", "ABC.JP")
 
-    with patch("index_etfs.firsttrust.fetch_bytes", return_value=html.encode()):
+    with patch("index_etfs.providers.firsttrust.fetch_bytes", return_value=html.encode()):
         holdings = load_firsttrust_html("https://example.com/holdings")
 
     assert holdings.schema == {"Ticker": pl.String}

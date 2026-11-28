@@ -6,7 +6,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.vanguard import load_vanguard_json
+from index_etfs.providers.vanguard import load_vanguard_json
 
 
 def _holding(ticker: str | None, security_main_type: str) -> dict:
@@ -32,7 +32,7 @@ def test_load_vanguard_json_keeps_equities_and_normalizes_share_classes() -> Non
     }
 
     # Act
-    with patch("index_etfs.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()) as fetch:
+    with patch("index_etfs.providers.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()) as fetch:
         holdings = load_vanguard_json(url)
 
     # Assert
@@ -61,7 +61,7 @@ def test_load_vanguard_json_rejects_missing_required_structure(payload: dict) ->
 
     # Act and assert
     with (
-        patch("index_etfs.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()),
+        patch("index_etfs.providers.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()),
         pytest.raises((TypeError, ValueError)),
     ):
         load_vanguard_json(url)
@@ -74,7 +74,7 @@ def test_load_vanguard_json_returns_typed_empty_frame_without_valid_equities() -
     payload = {"holdingDetails": {"equityHoldings": [_holding("VRTPX", "MF")]}}
 
     # Act
-    with patch("index_etfs.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()):
+    with patch("index_etfs.providers.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()):
         holdings = load_vanguard_json(url)
 
     # Assert
@@ -90,7 +90,7 @@ def test_load_vanguard_json_skips_equity_without_ticker() -> None:
     payload = {"holdingDetails": {"equityHoldings": [{"securityMainType": "EQ"}]}}
 
     # Act
-    with patch("index_etfs.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()):
+    with patch("index_etfs.providers.vanguard.fetch_bytes", return_value=json.dumps(payload).encode()):
         holdings = load_vanguard_json(url)
 
     # Assert

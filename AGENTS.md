@@ -9,7 +9,7 @@ Downloads public ETF/index holdings and writes ticker lists for humans.
 - Python 3.15, `uv`, Polars
 - CLI: `uv run get-holdings`
 - Main code: `src/index_etfs/holdings.py`
-- Tests: `tests/test_holdings.py`, `tests/test_catalog.py`, `tests/test_provider_contracts.py`, `tests/test_vaneck.py`, `tests/test_ssga_sectors.py`, and provider tests including `test_{amplify,ark,capforce,firsttrust,globalx,invesco,specialty_csv,vanguard}.py`; fixtures in `tests/fixtures/`.
+- Tests: `tests/test_holdings.py`, `tests/test_catalog.py`, `tests/test_provider_contracts.py`, `tests/test_vaneck.py`, `tests/test_ssga_sectors.py`, and provider tests including `test_{amplify,ark,capforce,firsttrust,globalx,invesco,vanguard}.py` and `test_specialty_csv.py` (FlexShares and Tema); fixtures in `tests/fixtures/`.
 
 ## Progressive discovery
 
@@ -18,8 +18,8 @@ Do not read the whole repo first. Start here:
 1. **User-facing shape**: `README.md` for outputs and install/run commands.
 2. **Config/flow**:
    - `src/index_etfs/catalog.py`: `ETF_CONFIGS`, expected counts, validation.
-   - `src/index_etfs/sources.py`: provider registry, loaders, and cleanup.
-   - Provider-specific parsers: `src/index_etfs/{amplify,ark,capforce,firsttrust,globalx,invesco,specialty_csv,vanguard}.py`.
+   - `src/index_etfs/sources.py`: provider dispatch and common cleaning.
+   - Provider modules: `src/index_etfs/providers/` (downloads, parsing, provider-specific filters, including CapForce).
    - `src/index_etfs/outputs.py`: ticker and metadata writers.
    - `src/index_etfs/holdings.py`: public API and CLI orchestration.
 3. **Tests for behavior**: `tests/test_holdings.py`.
@@ -30,7 +30,8 @@ Do not read the whole repo first. Start here:
 
 ```text
 src/index_etfs/catalog.py    ETF config and count validation
-src/index_etfs/sources.py    downloader, provider parsers, cleaners
+src/index_etfs/sources.py    provider dispatch and common cleaning
+src/index_etfs/providers/    provider downloads, parsing, and provider-specific filters
 src/index_etfs/http.py       bounded retries for safe, read-only HTTP requests
 src/index_etfs/changes.py    membership diagnostics against published ticker snapshots
 src/index_etfs/outputs.py    ticker and metadata writers

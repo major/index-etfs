@@ -6,7 +6,7 @@ import urllib.request
 
 import polars as pl
 
-from .http import fetch_bytes
+from ..http import fetch_bytes
 
 EQUITY_SECURITY_TYPES = frozenset({"COM", "ADR", "DR", "REIT"})
 US_TICKER_PATTERN = r"[A-Z][A-Z0-9]*(?:[.-][A-Z])?"

@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 
 import polars as pl
 
-from .http import fetch_bytes
+from ..http import fetch_bytes
 
 CAPFORCE_HOLDINGS_ATTRIBUTE = "data-holdings-json"
 
