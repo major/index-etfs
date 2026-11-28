@@ -58,6 +58,38 @@ def test_validate_catalog_rejects_invalid_expected_count(expected_count: object)
 
 
 @pytest.mark.parametrize(
+    ("minimum_count", "valid"),
+    [
+        (None, True),
+        (7, True),
+        (0, False),
+        (-1, False),
+        (True, False),
+        (1.5, False),
+        (8, False),
+    ],
+)
+def test_validate_catalog_minimum_count_bounds(
+    minimum_count: float | bool | None, valid: bool
+) -> None:
+    """Accept None or a positive integer not above expected_count; reject the rest."""
+    # Arrange
+    config = ETFConfig(
+        "https://example.com/data",
+        "globalx",
+        7,
+        minimum_count=minimum_count,  # type: ignore[arg-type]
+    )
+
+    # Act / Assert
+    if valid:
+        validate_catalog({"safe": config})
+    else:
+        with pytest.raises(ValueError, match="minimum_count"):
+            validate_catalog({"safe": config})
+
+
+@pytest.mark.parametrize(
     "url",
     ["", "ftp://example.com/data", "https:///data", "not-a-url"],
 )
