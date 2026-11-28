@@ -5,7 +5,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.ark import load_ark_csv
+from index_etfs.providers.ark import load_ark_csv
 
 CSV_HEADER = "date,fund,company,ticker,cusip,shares,market value ($),weight (%)\n"
 
@@ -25,7 +25,7 @@ def test_load_ark_csv_keeps_equity_tickers_and_normalizes_share_classes() -> Non
     )
 
     # Act
-    with patch("index_etfs.ark.fetch_bytes", return_value=CSV_HEADER.encode() + rows) as fetch:
+    with patch("index_etfs.providers.ark.fetch_bytes", return_value=CSV_HEADER.encode() + rows) as fetch:
         holdings = load_ark_csv(url)
 
     # Assert
@@ -53,7 +53,7 @@ def test_load_ark_csv_rejects_missing_required_headers(header: str) -> None:
 
     # Act and assert
     with (
-        patch("index_etfs.ark.fetch_bytes", return_value=header.encode()),
+        patch("index_etfs.providers.ark.fetch_bytes", return_value=header.encode()),
         pytest.raises(ValueError, match="required columns"),
     ):
         load_ark_csv(url)
@@ -66,7 +66,7 @@ def test_load_ark_csv_returns_typed_empty_frame_when_no_equity_holdings(payload:
     url = "https://example.com/ark.csv"
 
     # Act
-    with patch("index_etfs.ark.fetch_bytes", return_value=payload):
+    with patch("index_etfs.providers.ark.fetch_bytes", return_value=payload):
         holdings = load_ark_csv(url)
 
     # Assert

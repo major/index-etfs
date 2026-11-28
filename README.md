@@ -124,7 +124,7 @@ Holdings downloads retry selected transient failures up to three times. Each att
 
 - Start with a representative source file and check its terms of use. ETF holdings, including SPDR sector holdings, are proxies for index membership, not official constituent lists. Nasdaq-100 currently uses a direct Nasdaq endpoint rather than QQQ holdings.
 - Add a configuration in `src/index_etfs/catalog.py` with a positive expected count and safe, unique output names.
-- Reuse a provider only when its format matches. Supported providers are SSGA, iShares, Nasdaq, VanEck, Invesco, ARK, Global X, Vanguard, First Trust, FlexShares, Tema, Amplify, and CapForce. New provider parsers live in focused modules under `src/index_etfs/` and are wired through `sources.py`.
+- Reuse a provider only when its format matches. Supported providers are SSGA, iShares, Nasdaq, VanEck, Invesco, ARK, Global X, Vanguard, First Trust, FlexShares, Tema, Amplify, and CapForce. New provider code lives in one module per provider under `src/index_etfs/providers/`. `src/index_etfs/sources.py` dispatches to providers and applies generic cleaning.
 - Check filtering carefully. SSGA removes futures-like names and CONTRA rights, and keeps USD rows; iShares keeps USD-denominated rows, which does not prove a row is an equity. VanEck uses its stock asset-class field and removes cash and foreign-qualified rows. Other providers apply source-specific cash, security-type, classification, or ticker-format filters. These are not exhaustive exchange or equity classifications.
 - Add a tiny offline fixture and parser test, update provider contract coverage where needed, run `uv run ruff check .` and `uv run pytest`, then check matching ticker and metadata outputs in a separate data refresh.
 

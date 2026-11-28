@@ -11,12 +11,10 @@ import pytest
 
 from index_etfs import sources
 from index_etfs.catalog import ETFConfig
-from index_etfs.sources import (
-    filter_and_clean,
-    load_ishares_csv,
-    load_nasdaq_json,
-    load_ssga_excel,
-)
+from index_etfs.providers.ishares import load_ishares_csv
+from index_etfs.providers.nasdaq import load_nasdaq_json
+from index_etfs.providers.ssga import load_ssga_excel
+from index_etfs.sources import filter_and_clean
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -33,7 +31,7 @@ def test_load_ssga_excel_parses_real_header_and_cleans_holdings() -> None:
     fixture = _fixture_stream("ssga_holdings.xlsx")
 
     # Act
-    with patch("index_etfs.sources.read_url", return_value=fixture) as mock_read_url:
+    with patch("index_etfs.providers.ssga.read_url", return_value=fixture) as mock_read_url:
         holdings = load_ssga_excel(url)
 
     cleaned = filter_and_clean(holdings, "ssga")
@@ -52,7 +50,7 @@ def test_load_ishares_csv_parses_after_nine_preamble_rows() -> None:
     fixture = _fixture_stream("ishares_holdings.csv")
 
     # Act
-    with patch("index_etfs.sources.read_url", return_value=fixture) as mock_read_url:
+    with patch("index_etfs.providers.ishares.read_url", return_value=fixture) as mock_read_url:
         holdings = load_ishares_csv(url)
 
     cleaned = filter_and_clean(holdings, "ishares")
@@ -74,7 +72,7 @@ def test_load_ishares_csv_renames_market_weight_when_weight_percent_is_absent() 
     )
 
     # Act
-    with patch("index_etfs.sources.read_url", return_value=io.BytesIO(payload)):
+    with patch("index_etfs.providers.ishares.read_url", return_value=io.BytesIO(payload)):
         holdings = load_ishares_csv(url)
 
     # Assert
@@ -95,7 +93,7 @@ def test_load_ishares_csv_ignores_unprojected_price_inference() -> None:
     payload = b"preamble\n" * 9 + csv_text.encode() + b"\n"
 
     # Act
-    with patch("index_etfs.sources.read_url", return_value=io.BytesIO(payload)):
+    with patch("index_etfs.providers.ishares.read_url", return_value=io.BytesIO(payload)):
         holdings = load_ishares_csv(url)
 
     # Assert
@@ -116,7 +114,7 @@ def test_load_ishares_csv_rejects_missing_weight_columns() -> None:
 
     # Act and assert
     with (
-        patch("index_etfs.sources.read_url", return_value=io.BytesIO(payload)),
+        patch("index_etfs.providers.ishares.read_url", return_value=io.BytesIO(payload)),
         pytest.raises(ValueError, match=r"Weight \(%\) or Market Weight"),
     ):
         load_ishares_csv(url)
@@ -186,7 +184,7 @@ def test_load_nasdaq_json_normalizes_only_provider_symbols() -> None:
     fixture = _fixture_stream("nasdaq_symbols.json")
 
     # Act
-    with patch("index_etfs.sources.read_url", return_value=fixture) as mock_read_url:
+    with patch("index_etfs.providers.nasdaq.read_url", return_value=fixture) as mock_read_url:
         holdings = load_nasdaq_json(url)
 
     cleaned = filter_and_clean(holdings, "nasdaq")
@@ -219,7 +217,7 @@ def test_load_nasdaq_json_rejects_missing_or_empty_symbols(payload: bytes, messa
 
     # Act and assert
     with patch(
-        "index_etfs.sources.read_url", return_value=io.BytesIO(payload)
+        "index_etfs.providers.nasdaq.read_url", return_value=io.BytesIO(payload)
     ), pytest.raises(ValueError, match=message):
         load_nasdaq_json(url)
 
@@ -231,6 +229,6 @@ def test_load_nasdaq_json_rejects_invalid_json() -> None:
 
     # Act and assert
     with patch(
-        "index_etfs.sources.read_url", return_value=io.BytesIO(b"not JSON")
+        "index_etfs.providers.nasdaq.read_url", return_value=io.BytesIO(b"not JSON")
     ), pytest.raises(json.JSONDecodeError):
         load_nasdaq_json(url)

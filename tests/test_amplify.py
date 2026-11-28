@@ -6,7 +6,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.amplify import load_amplify_json
+from index_etfs.providers.amplify import load_amplify_json
 
 AMPLIFY_URL = (
     "https://firestore.googleapis.com/v1/projects/amplify-etfs-data-feed/"
@@ -63,7 +63,7 @@ def test_load_amplify_json_keeps_listed_equities_and_funds() -> None:
     )
 
     # Act
-    with patch("index_etfs.amplify.fetch_bytes", return_value=payload) as fetch:
+    with patch("index_etfs.providers.amplify.fetch_bytes", return_value=payload) as fetch:
         holdings = load_amplify_json(AMPLIFY_URL)
 
     # Assert
@@ -85,7 +85,7 @@ def test_load_amplify_json_uses_first_document_from_latest_first_response() -> N
     )
 
     # Act
-    with patch("index_etfs.amplify.fetch_bytes", return_value=payload):
+    with patch("index_etfs.providers.amplify.fetch_bytes", return_value=payload):
         holdings = load_amplify_json(AMPLIFY_URL)
 
     # Assert
@@ -103,7 +103,7 @@ def test_load_amplify_json_returns_typed_empty_frame_for_empty_array(
     ).encode()
 
     # Act
-    with patch("index_etfs.amplify.fetch_bytes", return_value=payload):
+    with patch("index_etfs.providers.amplify.fetch_bytes", return_value=payload):
         holdings = load_amplify_json(AMPLIFY_URL)
 
     # Assert
@@ -125,7 +125,7 @@ def test_load_amplify_json_rejects_missing_documents_or_holdings(payload: bytes)
     """Fail closed when Firestore omits a document or holdings array."""
     # Arrange and act
     with (
-        patch("index_etfs.amplify.fetch_bytes", return_value=payload),
+        patch("index_etfs.providers.amplify.fetch_bytes", return_value=payload),
         pytest.raises(ValueError),
     ):
         load_amplify_json(AMPLIFY_URL)
@@ -165,7 +165,7 @@ def test_load_amplify_json_rejects_holdings_without_required_fields(
 
     # Act and assert
     with (
-        patch("index_etfs.amplify.fetch_bytes", return_value=payload),
+        patch("index_etfs.providers.amplify.fetch_bytes", return_value=payload),
         pytest.raises((ValueError, TypeError), match="required"),
     ):
         load_amplify_json(AMPLIFY_URL)

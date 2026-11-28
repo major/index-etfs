@@ -11,10 +11,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import pytest
 from fastexcel import CalamineError
 
-from index_etfs import sources
 from index_etfs.catalog import ETFConfig
 from index_etfs.outputs import write_metadata
-from index_etfs.sources import filter_and_clean, load_holdings, load_vaneck_excel
+from index_etfs.providers import vaneck
+from index_etfs.providers.vaneck import load_vaneck_excel
+from index_etfs.sources import filter_and_clean, load_holdings
 
 FIXTURE = Path(__file__).parent / "fixtures" / "vaneck_holdings.xlsx"
 URL = "https://www.vaneck.com/us/en/example/holdings/?fund=smh"
@@ -37,7 +38,7 @@ def test_load_vaneck_excel_parses_stocks_and_excludes_non_us_tickers(
     """Parse stock rows, trim tickers, and exclude foreign and cash tickers."""
     # Arrange
     fixture = FIXTURE.read_bytes()
-    with patch("index_etfs.sources.fetch_bytes", return_value=fixture) as fetch:
+    with patch("index_etfs.providers.vaneck.fetch_bytes", return_value=fixture) as fetch:
         # Act
         holdings = load_vaneck_excel(URL)
     cleaned = filter_and_clean(holdings, "vaneck")
@@ -72,14 +73,14 @@ def test_load_vaneck_excel_uses_a_fresh_cookie_opener_per_download(
     # Arrange
     fixture = FIXTURE.read_bytes()
     calls: list[tuple[Request, OpenerDirector]] = []
-    global_opener = sources.urllib.request._opener
+    global_opener = vaneck.urllib.request._opener
 
     def fake_fetch(request: Request, *, opener: OpenerDirector) -> bytes:
         """Capture the request and opener while returning the local workbook."""
         calls.append((request, opener))
         return fixture
 
-    monkeypatch.setattr(sources, "fetch_bytes", fake_fetch)
+    monkeypatch.setattr(vaneck, "fetch_bytes", fake_fetch)
 
     # Act
     load_vaneck_excel(URL)
@@ -90,7 +91,7 @@ def test_load_vaneck_excel_uses_a_fresh_cookie_opener_per_download(
     cookie_jars = []
     for request, opener in calls:
         assert request.full_url == URL
-        assert request.get_header("User-agent") == sources.FIREFOX_HEADERS["User-Agent"]
+        assert request.get_header("User-agent") == vaneck.FIREFOX_HEADERS["User-Agent"]
         processors = [
             handler
             for handler in opener.handlers
@@ -102,14 +103,14 @@ def test_load_vaneck_excel_uses_a_fresh_cookie_opener_per_download(
 
     assert calls[0][1] is not calls[1][1]
     assert cookie_jars[0] is not cookie_jars[1]
-    assert sources.urllib.request._opener is global_opener
+    assert vaneck.urllib.request._opener is global_opener
 
 
 def test_load_holdings_dispatches_to_the_vaneck_loader() -> None:
     """Route VanEck provider configurations through the workbook loader."""
     # Arrange
     config = ETFConfig(URL, "vaneck", 2)
-    with patch("index_etfs.sources.fetch_bytes", return_value=FIXTURE.read_bytes()):
+    with patch("index_etfs.providers.vaneck.fetch_bytes", return_value=FIXTURE.read_bytes()):
         # Act
         holdings = load_holdings(config)
 
@@ -134,7 +135,7 @@ def test_load_vaneck_excel_rejects_missing_required_columns() -> None:
 
     # Act and assert
     with patch(
-        "index_etfs.sources.fetch_bytes", return_value=malformed_workbook.getvalue()
+        "index_etfs.providers.vaneck.fetch_bytes", return_value=malformed_workbook.getvalue()
     ), pytest.raises(ValueError, match="Asset Class"):
         load_vaneck_excel(URL)
 
@@ -143,7 +144,7 @@ def test_load_vaneck_excel_rejects_an_empty_download() -> None:
     """Let the spreadsheet parser report an empty download as invalid input."""
     # Arrange
     with (
-        patch("index_etfs.sources.fetch_bytes", return_value=b""),
+        patch("index_etfs.providers.vaneck.fetch_bytes", return_value=b""),
         pytest.raises(CalamineError, match="Cannot detect file format"),
     ):
         load_vaneck_excel(URL)

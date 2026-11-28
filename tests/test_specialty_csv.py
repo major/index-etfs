@@ -5,7 +5,8 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.specialty_csv import load_flexshares_csv, load_tema_csv
+from index_etfs.providers.flexshares import load_flexshares_csv
+from index_etfs.providers.tema import load_tema_csv
 
 FLEXSHARES_HEADER = (
     "Date,CUSIP,ISIN,SEDOL,Name,Ticker,Market Value-Local,Market Value-Base,"
@@ -19,7 +20,7 @@ TEMA_HEADER = (
 
 def _mock_fetch(payload: bytes):
     """Return a fetch_bytes mock that captures the request made by a loader."""
-    return patch("index_etfs.specialty_csv.fetch_bytes", return_value=payload)
+    return patch("index_etfs.providers.flexshares.fetch_bytes", return_value=payload)
 
 
 def test_load_flexshares_csv_filters_cash_and_foreign_qualified_tickers() -> None:
@@ -121,7 +122,7 @@ def test_load_tema_csv_discovers_current_holdings_link_and_filters_rows() -> Non
 
     # Act
     with patch(
-        "index_etfs.specialty_csv.fetch_bytes", side_effect=[html, csv_payload]
+        "index_etfs.providers.tema.fetch_bytes", side_effect=[html, csv_payload]
     ) as mock_fetch:
         holdings = load_tema_csv(page_url)
 
@@ -153,7 +154,7 @@ def test_load_tema_csv_rejects_nonofficial_download_links(href: str) -> None:
 
     # Act and assert
     with (
-        patch("index_etfs.specialty_csv.fetch_bytes", return_value=html),
+        patch("index_etfs.providers.tema.fetch_bytes", return_value=html),
         pytest.raises(ValueError, match="official VOLT holdings CSV"),
     ):
         load_tema_csv("https://temaetfs.com/volt")
@@ -167,7 +168,7 @@ def test_load_tema_csv_rejects_missing_required_columns() -> None:
 
     # Act and assert
     with patch(
-        "index_etfs.specialty_csv.fetch_bytes", side_effect=[html, csv_payload]
+        "index_etfs.providers.tema.fetch_bytes", side_effect=[html, csv_payload]
     ), pytest.raises(ValueError, match="missing required columns"):
         load_tema_csv("https://temaetfs.com/volt")
 
@@ -183,7 +184,7 @@ def test_load_tema_csv_returns_typed_empty_frame() -> None:
 
     # Act
     with patch(
-        "index_etfs.specialty_csv.fetch_bytes", side_effect=[html, csv_payload]
+        "index_etfs.providers.tema.fetch_bytes", side_effect=[html, csv_payload]
     ):
         holdings = load_tema_csv("https://temaetfs.com/volt")
 

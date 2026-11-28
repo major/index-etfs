@@ -7,7 +7,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.globalx import load_globalx_csv
+from index_etfs.providers.globalx import load_globalx_csv
 
 HOLDINGS_URL = "https://www.globalxetfs.com/funds/aiq/"
 CSV_HEADER = "% of Net Assets,Ticker,Name,SEDOL,Market Price ($),Shares Held,Market Value ($)"
@@ -37,9 +37,9 @@ def test_load_globalx_csv_falls_back_from_weekend_to_available_snapshot() -> Non
     # Arrange
     payload = _payload("1.0,AAA,Alpha,123,10,1,10\n")
     with (
-        patch("index_etfs.globalx.datetime", FrozenDateTime),
+        patch("index_etfs.providers.globalx.datetime", FrozenDateTime),
         patch(
-            "index_etfs.globalx.fetch_bytes",
+            "index_etfs.providers.globalx.fetch_bytes",
             side_effect=[_http_error(404), _http_error(404), payload],
         ) as fetch_bytes,
     ):
@@ -61,8 +61,8 @@ def test_load_globalx_csv_uses_lowercase_fund_symbol_in_asset_url() -> None:
     """Use the lowercase fund path symbol in the official snapshot URL."""
     # Arrange
     with (
-        patch("index_etfs.globalx.datetime", FrozenDateTime),
-        patch("index_etfs.globalx.fetch_bytes", return_value=_payload()) as fetch_bytes,
+        patch("index_etfs.providers.globalx.datetime", FrozenDateTime),
+        patch("index_etfs.providers.globalx.fetch_bytes", return_value=_payload()) as fetch_bytes,
     ):
         # Act
         load_globalx_csv(HOLDINGS_URL)
@@ -78,8 +78,8 @@ def test_load_globalx_csv_exhausts_eight_dates() -> None:
     """Stop after the current UTC date and seven preceding calendar dates."""
     # Arrange
     with (
-        patch("index_etfs.globalx.datetime", FrozenDateTime),
-        patch("index_etfs.globalx.fetch_bytes", side_effect=[_http_error(404)] * 8) as fetch_bytes,
+        patch("index_etfs.providers.globalx.datetime", FrozenDateTime),
+        patch("index_etfs.providers.globalx.fetch_bytes", side_effect=[_http_error(404)] * 8) as fetch_bytes,
         pytest.raises(FileNotFoundError, match="AIQ"),
     ):
         # Act
@@ -96,8 +96,8 @@ def test_load_globalx_csv_propagates_non_404_http_errors() -> None:
     # Arrange
     error = _http_error(500)
     with (
-        patch("index_etfs.globalx.datetime", FrozenDateTime),
-        patch("index_etfs.globalx.fetch_bytes", side_effect=error) as fetch_bytes,
+        patch("index_etfs.providers.globalx.datetime", FrozenDateTime),
+        patch("index_etfs.providers.globalx.fetch_bytes", side_effect=error) as fetch_bytes,
         pytest.raises(urllib.error.HTTPError) as raised,
     ):
         # Act
@@ -112,8 +112,8 @@ def test_load_globalx_csv_rejects_malformed_schema_without_fallback() -> None:
     # Arrange
     malformed = b"Global X\nHoldings as of 05/08/2026\nTicker,Name\nAAA,Alpha\n"
     with (
-        patch("index_etfs.globalx.datetime", FrozenDateTime),
-        patch("index_etfs.globalx.fetch_bytes", return_value=malformed) as fetch_bytes,
+        patch("index_etfs.providers.globalx.datetime", FrozenDateTime),
+        patch("index_etfs.providers.globalx.fetch_bytes", return_value=malformed) as fetch_bytes,
         pytest.raises(ValueError, match="schema"),
     ):
         # Act
@@ -135,8 +135,8 @@ def test_load_globalx_csv_normalizes_and_filters_tickers() -> None:
         "1,BRK.B,Already normalized,123,1,1,1\n"
     )
     with (
-        patch("index_etfs.globalx.datetime", FrozenDateTime),
-        patch("index_etfs.globalx.fetch_bytes", return_value=payload),
+        patch("index_etfs.providers.globalx.datetime", FrozenDateTime),
+        patch("index_etfs.providers.globalx.fetch_bytes", return_value=payload),
     ):
         # Act
         holdings = load_globalx_csv(HOLDINGS_URL)

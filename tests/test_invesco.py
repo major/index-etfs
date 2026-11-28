@@ -6,7 +6,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.invesco import load_invesco_json
+from index_etfs.providers.invesco import load_invesco_json
 
 
 def _holding(ticker: str | None, security_type: str | None, currency: str | None) -> dict:
@@ -40,7 +40,7 @@ def test_load_invesco_json_keeps_supported_us_equity_symbols() -> None:
     }
 
     # Act
-    with patch("index_etfs.invesco.fetch_bytes", return_value=json.dumps(payload).encode()) as fetch:
+    with patch("index_etfs.providers.invesco.fetch_bytes", return_value=json.dumps(payload).encode()) as fetch:
         holdings = load_invesco_json(url)
 
     # Assert
@@ -69,7 +69,7 @@ def test_load_invesco_json_rejects_missing_required_fields(payload: dict, messag
 
     # Act and assert
     with (
-        patch("index_etfs.invesco.fetch_bytes", return_value=json.dumps(payload).encode()),
+        patch("index_etfs.providers.invesco.fetch_bytes", return_value=json.dumps(payload).encode()),
         pytest.raises(ValueError, match=message),
     ):
         load_invesco_json(url)
@@ -82,7 +82,7 @@ def test_load_invesco_json_returns_empty_string_typed_frame_without_equities() -
     payload = {"metadata": {}, "holdings": [_holding("CASH", "CASH", "USD")]}
 
     # Act
-    with patch("index_etfs.invesco.fetch_bytes", return_value=json.dumps(payload).encode()):
+    with patch("index_etfs.providers.invesco.fetch_bytes", return_value=json.dumps(payload).encode()):
         holdings = load_invesco_json(url)
 
     # Assert

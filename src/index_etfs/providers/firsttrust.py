@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 
 import polars as pl
 
-from .http import fetch_bytes
+from ..http import fetch_bytes
 
 USER_AGENT = "Mozilla/5.0 (compatible; index-etfs/1.0)"
 REQUIRED_HEADERS = ("security name", "identifier", "cusip", "classification")

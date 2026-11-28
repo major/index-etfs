@@ -7,7 +7,8 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.sources import filter_and_clean, load_ssga_excel
+from index_etfs.providers.ssga import load_ssga_excel
+from index_etfs.sources import filter_and_clean
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -135,7 +136,7 @@ def test_ssga_excel_parser_and_cleaner_exclude_contracts() -> None:
     workbook = io.BytesIO((FIXTURES / "ssga_sector_holdings.xlsx").read_bytes())
 
     # Act
-    with patch("index_etfs.sources.read_url", return_value=workbook):
+    with patch("index_etfs.providers.ssga.read_url", return_value=workbook):
         holdings = load_ssga_excel(url)
     cleaned = filter_and_clean(holdings, "ssga")
 
