@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:23:08Z",
+  "generated_at": "2026-11-29T16:43:20Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -40,14 +40,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 605,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "SITE"
-        ],
-        "removed_tickers": [
-          "PCRX"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "qqq": {
@@ -66,28 +62,19 @@
       }
     },
     "iwm": {
-      "count": 1960,
+      "count": 1959,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1963,
-        "added_count": 3,
-        "removed_count": 6,
-        "added_tickers": [
-          "BIP",
-          "ENVXW",
-          "OBMT"
-        ],
+        "previous_count": 1960,
+        "added_count": 0,
+        "removed_count": 1,
+        "added_tickers": [],
         "removed_tickers": [
-          "ACCH",
-          "BIPC",
-          "EBMT",
-          "ITGR",
-          "LXFR",
-          "UTZ"
+          "SITC"
         ]
       }
     },
@@ -473,7 +460,7 @@
       }
     },
     "soxx": {
-      "count": 34,
+      "count": 33,
       "expected_count": 34,
       "minimum_count": 31,
       "source": "soxx",
@@ -481,13 +468,13 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 33,
-        "added_count": 1,
-        "removed_count": 0,
-        "added_tickers": [
+        "previous_count": 34,
+        "added_count": 0,
+        "removed_count": 1,
+        "added_tickers": [],
+        "removed_tickers": [
           "XTSLA"
-        ],
-        "removed_tickers": []
+        ]
       }
     },
     "igv": {
@@ -532,14 +519,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 53,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "IXTZ6"
-        ],
-        "removed_tickers": [
-          "ITGR"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "ihe": {
@@ -631,12 +614,10 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 66,
-        "added_count": 1,
+        "previous_count": 67,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "ANT"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -729,13 +710,11 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 7,
+        "previous_count": 6,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "CRML"
-        ]
+        "removed_tickers": []
       }
     },
     "pave": {
@@ -908,14 +887,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 112,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "HIZ6"
-        ],
-        "removed_tickers": [
-          "HIX6"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "volt": {
@@ -927,12 +902,10 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 23,
-        "added_count": 1,
+        "previous_count": 24,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "SO"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -962,14 +935,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 44,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "ANT"
-        ],
-        "removed_tickers": [
-          "GPGI"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "ffty": {
