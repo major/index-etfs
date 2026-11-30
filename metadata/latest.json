@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:43:20Z",
+  "generated_at": "2026-11-30T20:49:15Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -32,7 +32,7 @@
       }
     },
     "spsm": {
-      "count": 605,
+      "count": 604,
       "expected_count": 600,
       "minimum_count": 540,
       "source": "spsm",
@@ -41,9 +41,11 @@
         "baseline_available": true,
         "previous_count": 605,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "DV"
+        ]
       }
     },
     "qqq": {
@@ -69,13 +71,11 @@
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1960,
+        "previous_count": 1959,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "SITC"
-        ]
+        "removed_tickers": []
       }
     },
     "smh": {
@@ -468,13 +468,11 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 34,
+        "previous_count": 33,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "XTSLA"
-        ]
+        "removed_tickers": []
       }
     },
     "igv": {
