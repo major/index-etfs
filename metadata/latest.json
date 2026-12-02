@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:49:15Z",
+  "generated_at": "2026-12-02T05:23:46Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -32,19 +32,22 @@
       }
     },
     "spsm": {
-      "count": 604,
+      "count": 605,
       "expected_count": 600,
       "minimum_count": 540,
       "source": "spsm",
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spsm.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 605,
-        "added_count": 0,
+        "previous_count": 604,
+        "added_count": 2,
         "removed_count": 1,
-        "added_tickers": [],
+        "added_tickers": [
+          "CTRI",
+          "TGLS"
+        ],
         "removed_tickers": [
-          "DV"
+          "HZO"
         ]
       }
     },
@@ -64,7 +67,7 @@
       }
     },
     "iwm": {
-      "count": 1959,
+      "count": 1957,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
@@ -73,9 +76,12 @@
         "baseline_available": true,
         "previous_count": 1959,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 2,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "BOW",
+          "DV"
+        ]
       }
     },
     "smh": {
@@ -335,7 +341,7 @@
       }
     },
     "xrt": {
-      "count": 74,
+      "count": 73,
       "expected_count": 74,
       "minimum_count": 67,
       "source": "xrt",
@@ -344,9 +350,11 @@
         "baseline_available": true,
         "previous_count": 74,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "HZO"
+        ]
       }
     },
     "xtl": {
@@ -413,7 +421,7 @@
       }
     },
     "oih": {
-      "count": 25,
+      "count": 24,
       "expected_count": 25,
       "minimum_count": 23,
       "source": "oih",
@@ -422,9 +430,11 @@
         "baseline_available": true,
         "previous_count": 25,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "VAL"
+        ]
       }
     },
     "crak": {
@@ -948,10 +958,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 50,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "ANF"
+        ],
+        "removed_tickers": [
+          "VSXY"
+        ]
       }
     }
   }
