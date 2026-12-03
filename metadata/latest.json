@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T05:23:46Z",
+  "generated_at": "2026-12-03T09:49:02Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -10,10 +10,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 503,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "SN"
+        ],
+        "removed_tickers": [
+          "AES"
+        ]
       }
     },
     "mdy": {
@@ -25,10 +29,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 397,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "RIG"
+        ],
+        "removed_tickers": [
+          "VAL"
+        ]
       }
     },
     "spsm": {
@@ -39,15 +47,14 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spsm.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 604,
-        "added_count": 2,
+        "previous_count": 605,
+        "added_count": 1,
         "removed_count": 1,
         "added_tickers": [
-          "CTRI",
-          "TGLS"
+          "GRDN"
         ],
         "removed_tickers": [
-          "HZO"
+          "PAYC"
         ]
       }
     },
@@ -67,20 +74,20 @@
       }
     },
     "iwm": {
-      "count": 1957,
+      "count": 1955,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1959,
+        "previous_count": 1957,
         "added_count": 0,
         "removed_count": 2,
         "added_tickers": [],
         "removed_tickers": [
-          "BOW",
-          "DV"
+          "HZO",
+          "VAL"
         ]
       }
     },
@@ -236,7 +243,7 @@
       }
     },
     "xlu": {
-      "count": 31,
+      "count": 30,
       "expected_count": 31,
       "minimum_count": 28,
       "source": "xlu",
@@ -245,9 +252,11 @@
         "baseline_available": true,
         "previous_count": 31,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "AES"
+        ]
       }
     },
     "xlv": {
@@ -266,7 +275,7 @@
       }
     },
     "xly": {
-      "count": 47,
+      "count": 48,
       "expected_count": 47,
       "minimum_count": 43,
       "source": "xly",
@@ -274,9 +283,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 47,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "SN"
+        ],
         "removed_tickers": []
       }
     },
@@ -348,13 +359,11 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xrt.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 74,
+        "previous_count": 73,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "HZO"
-        ]
+        "removed_tickers": []
       }
     },
     "xtl": {
@@ -428,13 +437,11 @@
       "source_url": "https://www.vaneck.com/us/en/investments/oil-services-etf-oih/downloads/holdings/",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 25,
+        "previous_count": 24,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "VAL"
-        ]
+        "removed_tickers": []
       }
     },
     "crak": {
@@ -470,7 +477,7 @@
       }
     },
     "soxx": {
-      "count": 33,
+      "count": 34,
       "expected_count": 34,
       "minimum_count": 31,
       "source": "soxx",
@@ -479,9 +486,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 33,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "XTSLA"
+        ],
         "removed_tickers": []
       }
     },
@@ -847,10 +856,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 33,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "GOOG"
+        ],
+        "removed_tickers": [
+          "KSPI"
+        ]
       }
     },
     "cibr": {
@@ -958,14 +971,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 50,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "ANF"
-        ],
-        "removed_tickers": [
-          "VSXY"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     }
   }
