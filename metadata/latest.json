@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:49:02Z",
+  "generated_at": "2026-12-04T16:39:37Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -13,10 +13,10 @@
         "added_count": 1,
         "removed_count": 1,
         "added_tickers": [
-          "SN"
+          "RKT"
         ],
         "removed_tickers": [
-          "AES"
+          "TECH"
         ]
       }
     },
@@ -32,10 +32,10 @@
         "added_count": 1,
         "removed_count": 1,
         "added_tickers": [
-          "RIG"
+          "PAYC"
         ],
         "removed_tickers": [
-          "VAL"
+          "SN"
         ]
       }
     },
@@ -48,14 +48,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 605,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "GRDN"
-        ],
-        "removed_tickers": [
-          "PAYC"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "qqq": {
@@ -74,20 +70,22 @@
       }
     },
     "iwm": {
-      "count": 1955,
+      "count": 1954,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1957,
-        "added_count": 0,
+        "previous_count": 1955,
+        "added_count": 1,
         "removed_count": 2,
-        "added_tickers": [],
+        "added_tickers": [
+          "TEM"
+        ],
         "removed_tickers": [
-          "HZO",
-          "VAL"
+          "DSGR",
+          "PSNL"
         ]
       }
     },
@@ -168,7 +166,7 @@
       }
     },
     "xlf": {
-      "count": 76,
+      "count": 77,
       "expected_count": 76,
       "minimum_count": 69,
       "source": "xlf",
@@ -176,9 +174,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 76,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "RKT"
+        ],
         "removed_tickers": []
       }
     },
@@ -250,17 +250,15 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlu.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 31,
+        "previous_count": 30,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "AES"
-        ]
+        "removed_tickers": []
       }
     },
     "xlv": {
-      "count": 60,
+      "count": 59,
       "expected_count": 61,
       "minimum_count": 55,
       "source": "xlv",
@@ -269,9 +267,11 @@
         "baseline_available": true,
         "previous_count": 60,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "TECH"
+        ]
       }
     },
     "xly": {
@@ -282,12 +282,10 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xly.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 47,
-        "added_count": 1,
+        "previous_count": 48,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "SN"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -485,12 +483,10 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 33,
-        "added_count": 1,
+        "previous_count": 34,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "XTSLA"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -511,7 +507,7 @@
       }
     },
     "ibb": {
-      "count": 243,
+      "count": 241,
       "expected_count": 242,
       "minimum_count": 218,
       "source": "ibb",
@@ -521,9 +517,12 @@
         "baseline_available": true,
         "previous_count": 243,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 2,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "PSNL",
+          "TECH"
+        ]
       }
     },
     "ihi": {
@@ -808,10 +807,28 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 30,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 8,
+        "removed_count": 8,
+        "added_tickers": [
+          "DASH",
+          "FOXA",
+          "FWONK",
+          "HLT",
+          "LIND",
+          "LLYVK",
+          "SGHC",
+          "ULCC"
+        ],
+        "removed_tickers": [
+          "ARCO",
+          "CART",
+          "CHH",
+          "DAL",
+          "MSGK",
+          "STUB",
+          "TRIP",
+          "VIK"
+        ]
       }
     },
     "pbj": {
@@ -824,10 +841,30 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 30,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 9,
+        "removed_count": 9,
+        "added_tickers": [
+          "ACI",
+          "HSY",
+          "JJSF",
+          "MDLZ",
+          "PFGC",
+          "PRMB",
+          "SENEA",
+          "TAP",
+          "VYLR"
+        ],
+        "removed_tickers": [
+          "ARMK",
+          "BG",
+          "CART",
+          "COCO",
+          "CTVA",
+          "HRL",
+          "MNST",
+          "SBUX",
+          "SFD"
+        ]
       }
     },
     "arkg": {
@@ -856,14 +893,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 33,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "GOOG"
-        ],
-        "removed_tickers": [
-          "KSPI"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "cibr": {
@@ -883,7 +916,7 @@
       }
     },
     "grid": {
-      "count": 41,
+      "count": 40,
       "expected_count": 41,
       "minimum_count": 37,
       "source": "grid",
@@ -893,9 +926,11 @@
         "baseline_available": true,
         "previous_count": 41,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "AES"
+        ]
       }
     },
     "gunr": {
