@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T16:39:37Z",
+  "generated_at": "2026-12-05T16:48:36Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -10,14 +10,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 503,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "RKT"
-        ],
-        "removed_tickers": [
-          "TECH"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "mdy": {
@@ -29,14 +25,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 397,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "PAYC"
-        ],
-        "removed_tickers": [
-          "SN"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "spsm": {
@@ -77,16 +69,11 @@
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1955,
-        "added_count": 1,
-        "removed_count": 2,
-        "added_tickers": [
-          "TEM"
-        ],
-        "removed_tickers": [
-          "DSGR",
-          "PSNL"
-        ]
+        "previous_count": 1954,
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "smh": {
@@ -173,12 +160,10 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlf.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 76,
-        "added_count": 1,
+        "previous_count": 77,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "RKT"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -265,13 +250,11 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlv.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 60,
+        "previous_count": 59,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "TECH"
-        ]
+        "removed_tickers": []
       }
     },
     "xly": {
@@ -515,14 +498,11 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 243,
+        "previous_count": 241,
         "added_count": 0,
-        "removed_count": 2,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "PSNL",
-          "TECH"
-        ]
+        "removed_tickers": []
       }
     },
     "ihi": {
@@ -807,28 +787,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 30,
-        "added_count": 8,
-        "removed_count": 8,
-        "added_tickers": [
-          "DASH",
-          "FOXA",
-          "FWONK",
-          "HLT",
-          "LIND",
-          "LLYVK",
-          "SGHC",
-          "ULCC"
-        ],
-        "removed_tickers": [
-          "ARCO",
-          "CART",
-          "CHH",
-          "DAL",
-          "MSGK",
-          "STUB",
-          "TRIP",
-          "VIK"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "pbj": {
@@ -841,30 +803,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 30,
-        "added_count": 9,
-        "removed_count": 9,
-        "added_tickers": [
-          "ACI",
-          "HSY",
-          "JJSF",
-          "MDLZ",
-          "PFGC",
-          "PRMB",
-          "SENEA",
-          "TAP",
-          "VYLR"
-        ],
-        "removed_tickers": [
-          "ARMK",
-          "BG",
-          "CART",
-          "COCO",
-          "CTVA",
-          "HRL",
-          "MNST",
-          "SBUX",
-          "SFD"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "arkg": {
@@ -924,13 +866,11 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 41,
+        "previous_count": 40,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "AES"
-        ]
+        "removed_tickers": []
       }
     },
     "gunr": {
@@ -982,7 +922,7 @@
       }
     },
     "blok": {
-      "count": 44,
+      "count": 43,
       "expected_count": 44,
       "minimum_count": 40,
       "source": "blok",
@@ -992,9 +932,11 @@
         "baseline_available": true,
         "previous_count": 44,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "OPRA"
+        ]
       }
     },
     "ffty": {
