@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:48:56Z",
+  "generated_at": "2026-12-07T21:24:45Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -69,13 +69,11 @@
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1954,
+        "previous_count": 1953,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "NVGS"
-        ]
+        "removed_tickers": []
       }
     },
     "smh": {
