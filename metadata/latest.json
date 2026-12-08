@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T21:24:45Z",
+  "generated_at": "2026-12-08T20:00:56Z",
   "etfs": {
     "spy": {
-      "count": 503,
+      "count": 504,
       "expected_count": 503,
       "minimum_count": 453,
       "source": "spy",
@@ -10,9 +10,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 503,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "SMDS"
+        ],
         "removed_tickers": []
       }
     },
@@ -108,7 +110,7 @@
       }
     },
     "xlb": {
-      "count": 24,
+      "count": 25,
       "expected_count": 24,
       "minimum_count": 22,
       "source": "xlb",
@@ -116,9 +118,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 24,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "SMDS"
+        ],
         "removed_tickers": []
       }
     },
@@ -458,7 +462,7 @@
       }
     },
     "soxx": {
-      "count": 34,
+      "count": 33,
       "expected_count": 34,
       "minimum_count": 31,
       "source": "soxx",
@@ -468,9 +472,11 @@
         "baseline_available": true,
         "previous_count": 34,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "XTSLA"
+        ]
       }
     },
     "igv": {
