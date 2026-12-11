@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:04:34Z",
+  "generated_at": "2026-12-11T01:04:55Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -9,13 +9,11 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 504,
+        "previous_count": 503,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "SMDS"
-        ]
+        "removed_tickers": []
       }
     },
     "mdy": {
@@ -71,12 +69,10 @@
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1953,
-        "added_count": 1,
+        "previous_count": 1954,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "NVGS"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -112,7 +108,7 @@
       }
     },
     "xlb": {
-      "count": 25,
+      "count": 24,
       "expected_count": 24,
       "minimum_count": 22,
       "source": "xlb",
@@ -121,9 +117,11 @@
         "baseline_available": true,
         "previous_count": 25,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "SMDS"
+        ]
       }
     },
     "xlc": {
@@ -470,12 +468,10 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 33,
-        "added_count": 1,
+        "previous_count": 34,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "XTSLA"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -496,7 +492,7 @@
       }
     },
     "ibb": {
-      "count": 241,
+      "count": 242,
       "expected_count": 242,
       "minimum_count": 218,
       "source": "ibb",
@@ -505,9 +501,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 241,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "TRLN"
+        ],
         "removed_tickers": []
       }
     },
@@ -816,7 +814,7 @@
       }
     },
     "arkg": {
-      "count": 32,
+      "count": 33,
       "expected_count": 33,
       "minimum_count": 30,
       "source": "arkg",
@@ -825,14 +823,16 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 32,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "ANT"
+        ],
         "removed_tickers": []
       }
     },
     "arkf": {
-      "count": 33,
+      "count": 34,
       "expected_count": 33,
       "minimum_count": 30,
       "source": "arkf",
@@ -841,9 +841,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 33,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "ANT"
+        ],
         "removed_tickers": []
       }
     },
