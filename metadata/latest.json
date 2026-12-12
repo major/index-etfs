@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T01:04:55Z",
+  "generated_at": "2026-12-12T01:09:17Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -115,13 +115,11 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlb.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 25,
+        "previous_count": 24,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "SMDS"
-        ]
+        "removed_tickers": []
       }
     },
     "xlc": {
@@ -500,12 +498,10 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 241,
-        "added_count": 1,
+        "previous_count": 242,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "TRLN"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -822,12 +818,10 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 32,
-        "added_count": 1,
+        "previous_count": 33,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "ANT"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -840,12 +834,10 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 33,
-        "added_count": 1,
+        "previous_count": 34,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "ANT"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -930,7 +922,7 @@
       }
     },
     "blok": {
-      "count": 43,
+      "count": 44,
       "expected_count": 44,
       "minimum_count": 40,
       "source": "blok",
@@ -939,9 +931,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 43,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "OPRA"
+        ],
         "removed_tickers": []
       }
     },
