@@ -333,7 +333,7 @@ ETF_CONFIGS = frozendict({
         url="https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V241/holdings/fund?idType=cusip&productType=ETF",
         provider="invesco",
         expected_count=97,
-        scope_note="Equity holdings only; not an official S&P 500 Quality Index constituent list.",
+        scope_note=UNQUALIFIED_TICKER_SCOPE,
     ),
     "arkg": ETFConfig(
         url="https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_GENOMIC_REVOLUTION_ETF_ARKG_HOLDINGS.csv",
