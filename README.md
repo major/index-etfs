@@ -44,9 +44,11 @@ SMH tracks the MVIS US Listed Semiconductor 25 Index. GDX tracks the MarketVecto
 
 FFTY tracks the IBD 50 Index. The FFTY files list the equity holdings published on the official CapForce fund page. They are not a separate official IBD 50 constituent list.
 
+The Invesco S&P 500 Quality ETF (SPHQ) is included in the refresh. It writes `tickers/sphq.txt` with about 97 equity tickers from the fund's holdings, not an official S&P 500 Quality Index constituent list.
+
 ## 🌐 Market-group funds
 
-The catalog has 61 holdings configurations. The market-group request contains 59 symbols: 55 supported holdings feeds and four explicit non-equity exclusions. The 55 feeds comprise 13 funds already shown in the download table and 42 newly configured funds. The other six catalog entries are the existing broad-market funds SPY, MDY, SPSM, QQQ, and IWM, plus FFTY, which is outside the market-group request.
+The catalog has 62 holdings configurations. The market-group request contains 59 symbols: 55 supported holdings feeds and four explicit non-equity exclusions. The 55 feeds comprise 13 funds already shown in the download table and 42 newly configured funds. The other seven catalog entries are SPY, MDY, SPSM, QQQ, IWM, FFTY, and SPHQ.
 
 The table below links to local ticker files for the 42 newly configured funds. Together with the existing links above, they cover all 55 supported market-group funds.
 

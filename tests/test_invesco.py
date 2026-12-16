@@ -1,12 +1,31 @@
 """Tests for parsing Invesco's JSON holdings feed."""
 
 import json
+from pathlib import Path
 from unittest.mock import patch
 
 import polars as pl
 import pytest
 
+from index_etfs.catalog import ETF_CONFIGS
 from index_etfs.providers.invesco import load_invesco_json
+from index_etfs.sources import load_holdings
+
+
+def test_sphq_catalog_loads_invesco_equity_holdings() -> None:
+    """Load SPHQ from its issuer feed and omit the currency position."""
+    # Arrange
+    fixture = Path(__file__).parent / "fixtures" / "invesco_sphq.json"
+    config = ETF_CONFIGS["sphq"]
+    url = "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V241/holdings/fund?idType=cusip&productType=ETF"
+
+    # Act
+    with patch("index_etfs.providers.invesco.fetch_bytes", return_value=fixture.read_bytes()) as fetch:
+        holdings = load_holdings(config)
+
+    # Assert
+    assert fetch.call_args.args[0].full_url == url
+    assert holdings["Ticker"].to_list() == ["MA"]
 
 
 def _holding(ticker: str | None, security_type: str | None, currency: str | None) -> dict:
