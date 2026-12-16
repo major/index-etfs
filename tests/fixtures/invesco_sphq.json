@@ -1,0 +1,7 @@
+{
+  "cusip": "46137V241",
+  "holdings": [
+    {"ticker": "MA", "securityTypeCode": "COM", "currency": "USD"},
+    {"ticker": "USDPDV", "securityTypeCode": "CURR", "currency": "USD"}
+  ]
+}
