@@ -1,0 +1,6 @@
+{
+  "holdings": [
+    {"ticker": "NVDA", "securityTypeCode": "COM", "currency": "USD"},
+    {"ticker": "USD", "securityTypeCode": "CURR", "currency": "USD"}
+  ]
+}

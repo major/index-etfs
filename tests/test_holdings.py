@@ -75,6 +75,8 @@ def test_etf_config_registry_keys_preserve_order() -> None:
         "pej",
         "pbj",
         "sphq",
+        "sphb",
+        "splv",
         "arkg",
         "arkf",
         "cibr",

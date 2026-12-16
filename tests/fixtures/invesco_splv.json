@@ -1,0 +1,6 @@
+{
+  "holdings": [
+    {"ticker": "O", "securityTypeCode": "REIT", "currency": "USD"},
+    {"ticker": "ESZ6", "securityTypeCode": "IFUT", "currency": "USD"}
+  ]
+}

@@ -1,6 +1,7 @@
 """Tests for parsing Invesco's JSON holdings feed."""
 
 import json
+import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
@@ -26,6 +27,31 @@ def test_sphq_catalog_loads_invesco_equity_holdings() -> None:
     # Assert
     assert fetch.call_args.args[0].full_url == url
     assert holdings["Ticker"].to_list() == ["MA"]
+
+
+@pytest.mark.parametrize(
+    ("symbol", "cusip", "equity"),
+    [("sphb", "46138E370", "NVDA"), ("splv", "46138E354", "O")],
+)
+def test_invesco_factor_etf_loads_equity_holdings(
+    symbol: str, cusip: str, equity: str
+) -> None:
+    """Resolve each fund's distinct feed and exclude non-equity positions."""
+    fixture = Path(__file__).parent / "fixtures" / f"invesco_{symbol}.json"
+    url = (
+        "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/"
+        f"{cusip}/holdings/fund?idType=cusip&productType=ETF"
+    )
+    responses = {url: fixture.read_bytes()}
+
+    def fetch(request: urllib.request.Request) -> bytes:
+        """Serve only a request for the matching fund's published endpoint."""
+        return responses[request.full_url]
+
+    with patch("index_etfs.providers.invesco.fetch_bytes", side_effect=fetch):
+        holdings = load_holdings(ETF_CONFIGS[symbol])
+
+    assert holdings["Ticker"].to_list() == [equity]
 
 
 def _holding(ticker: str | None, security_type: str | None, currency: str | None) -> dict:
