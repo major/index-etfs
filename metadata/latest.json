@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:28:39Z",
+  "generated_at": "2026-12-16T18:39:00Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -32,7 +32,7 @@
       }
     },
     "spsm": {
-      "count": 604,
+      "count": 605,
       "expected_count": 600,
       "minimum_count": 540,
       "source": "spsm",
@@ -40,9 +40,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 604,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "PRM"
+        ],
         "removed_tickers": []
       }
     },
@@ -62,33 +64,29 @@
       }
     },
     "iwm": {
-      "count": 1999,
+      "count": 1993,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 2014,
-        "added_count": 0,
-        "removed_count": 15,
-        "added_tickers": [],
+        "previous_count": 1999,
+        "added_count": 2,
+        "removed_count": 8,
+        "added_tickers": [
+          "NGEN",
+          "SLTE"
+        ],
         "removed_tickers": [
-          "ABOS",
-          "AIRS",
-          "CABO",
-          "CVGI",
-          "ELTX",
-          "EYPT",
-          "GWRS",
-          "NKTX",
-          "ORGO",
-          "RTYZ6",
-          "SAMG",
-          "SLNH",
-          "UP",
-          "USGO",
-          "VATE"
+          "AVXL",
+          "BZAI",
+          "CNTB",
+          "FULC",
+          "OCGN",
+          "RENT",
+          "TYGO",
+          "WATT"
         ]
       }
     },
@@ -515,10 +513,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 241,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "SLTE"
+        ],
+        "removed_tickers": [
+          "FULC"
+        ]
       }
     },
     "ihi": {
@@ -890,7 +892,7 @@
       }
     },
     "gunr": {
-      "count": 113,
+      "count": 112,
       "expected_count": 107,
       "minimum_count": 97,
       "source": "gunr",
@@ -899,17 +901,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 113,
-        "added_count": 3,
-        "removed_count": 3,
-        "added_tickers": [
-          "AIH7",
-          "PTH7",
-          "XPH7"
-        ],
+        "added_count": 0,
+        "removed_count": 1,
+        "added_tickers": [],
         "removed_tickers": [
-          "AIZ6",
-          "PTZ6",
-          "XPZ6"
+          "FAZ6"
         ]
       }
     },
@@ -938,17 +934,11 @@
       "scope_note": "EQ rows only; underlying fund positions excluded, no lookthrough.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 138,
-        "added_count": 3,
-        "removed_count": 1,
-        "added_tickers": [
-          "BXDC",
-          "FPH",
-          "JAN"
-        ],
-        "removed_tickers": [
-          "LXP"
-        ]
+        "previous_count": 140,
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "blok": {
@@ -976,22 +966,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 50,
-        "added_count": 5,
-        "removed_count": 5,
-        "added_tickers": [
-          "ONC",
-          "PANW",
-          "QLYS",
-          "RDWR",
-          "REGN"
-        ],
-        "removed_tickers": [
-          "CON",
-          "MD",
-          "PAYC",
-          "SKWD",
-          "SWK"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     }
   }
