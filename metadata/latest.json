@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:39:00Z",
+  "generated_at": "2026-12-17T14:51:51Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -39,12 +39,10 @@
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spsm.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 604,
-        "added_count": 1,
+        "previous_count": 605,
+        "added_count": 0,
         "removed_count": 0,
-        "added_tickers": [
-          "PRM"
-        ],
+        "added_tickers": [],
         "removed_tickers": []
       }
     },
@@ -64,29 +62,26 @@
       }
     },
     "iwm": {
-      "count": 1993,
+      "count": 1985,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1999,
-        "added_count": 2,
+        "previous_count": 1993,
+        "added_count": 0,
         "removed_count": 8,
-        "added_tickers": [
-          "NGEN",
-          "SLTE"
-        ],
+        "added_tickers": [],
         "removed_tickers": [
-          "AVXL",
-          "BZAI",
-          "CNTB",
-          "FULC",
-          "OCGN",
-          "RENT",
-          "TYGO",
-          "WATT"
+          "CRBU",
+          "EU",
+          "FLYX",
+          "HRTX",
+          "HYPR",
+          "LUCD",
+          "RDZN",
+          "THRY"
         ]
       }
     },
@@ -504,7 +499,7 @@
       }
     },
     "ibb": {
-      "count": 241,
+      "count": 252,
       "expected_count": 242,
       "minimum_count": 218,
       "source": "ibb",
@@ -513,14 +508,22 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 241,
-        "added_count": 1,
-        "removed_count": 1,
+        "added_count": 11,
+        "removed_count": 0,
         "added_tickers": [
-          "SLTE"
+          "AGMB",
+          "ANL",
+          "CAMP",
+          "EIKN",
+          "EVO",
+          "GS",
+          "IFRX",
+          "JPM",
+          "OCS",
+          "PRLD",
+          "YDES"
         ],
-        "removed_tickers": [
-          "FULC"
-        ]
+        "removed_tickers": []
       }
     },
     "ihi": {
@@ -796,7 +799,7 @@
       }
     },
     "pej": {
-      "count": 30,
+      "count": 29,
       "expected_count": 30,
       "minimum_count": 27,
       "source": "pej",
@@ -806,13 +809,15 @@
         "baseline_available": true,
         "previous_count": 30,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "SYY"
+        ]
       }
     },
     "pbj": {
-      "count": 30,
+      "count": 29,
       "expected_count": 30,
       "minimum_count": 27,
       "source": "pbj",
@@ -821,6 +826,56 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 30,
+        "added_count": 0,
+        "removed_count": 1,
+        "added_tickers": [],
+        "removed_tickers": [
+          "SYY"
+        ]
+      }
+    },
+    "sphq": {
+      "count": 97,
+      "expected_count": 97,
+      "minimum_count": 88,
+      "source": "sphq",
+      "source_url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V241/holdings/fund?idType=cusip&productType=ETF",
+      "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
+      "membership_changes": {
+        "baseline_available": false,
+        "previous_count": null,
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
+      }
+    },
+    "sphb": {
+      "count": 100,
+      "expected_count": 100,
+      "minimum_count": 90,
+      "source": "sphb",
+      "source_url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E370/holdings/fund?idType=cusip&productType=ETF",
+      "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
+      "membership_changes": {
+        "baseline_available": false,
+        "previous_count": null,
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
+      }
+    },
+    "splv": {
+      "count": 100,
+      "expected_count": 100,
+      "minimum_count": 90,
+      "source": "splv",
+      "source_url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E354/holdings/fund?idType=cusip&productType=ETF",
+      "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
+      "membership_changes": {
+        "baseline_available": false,
+        "previous_count": null,
         "added_count": 0,
         "removed_count": 0,
         "added_tickers": [],
@@ -900,13 +955,11 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 113,
+        "previous_count": 112,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "FAZ6"
-        ]
+        "removed_tickers": []
       }
     },
     "volt": {
