@@ -46,9 +46,16 @@ FFTY tracks the IBD 50 Index. The FFTY files list the equity holdings published 
 
 The Invesco S&P 500 Quality ETF (SPHQ) is included in the refresh. It writes `tickers/sphq.txt` with about 97 equity tickers from the fund's holdings, not an official S&P 500 Quality Index constituent list.
 
+The refresh also includes Invesco's S&P 500 High Beta ETF (SPHB) and S&P 500 Low Volatility ETF (SPLV). Each produces about 100 equity tickers from fund holdings, not an official index constituent list.
+
+| ETF | Refresh output |
+|---|---|
+| SPHB | `tickers/sphb.txt` |
+| SPLV | `tickers/splv.txt` |
+
 ## 🌐 Market-group funds
 
-The catalog has 62 holdings configurations. The market-group request contains 59 symbols: 55 supported holdings feeds and four explicit non-equity exclusions. The 55 feeds comprise 13 funds already shown in the download table and 42 newly configured funds. The other seven catalog entries are SPY, MDY, SPSM, QQQ, IWM, FFTY, and SPHQ.
+The catalog has 64 holdings configurations. The market-group request contains 59 symbols: 55 supported holdings feeds and four explicit non-equity exclusions. The 55 feeds comprise 13 funds already shown in the download table and 42 newly configured funds. The other nine catalog entries are SPY, MDY, SPSM, QQQ, IWM, FFTY, SPHQ, SPHB, and SPLV.
 
 The table below links to local ticker files for the 42 newly configured funds. Together with the existing links above, they cover all 55 supported market-group funds.
 
