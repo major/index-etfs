@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:51:09Z",
+  "generated_at": "2026-12-20T14:04:08Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -62,7 +62,7 @@
       }
     },
     "iwm": {
-      "count": 1979,
+      "count": 1977,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
@@ -71,9 +71,12 @@
         "baseline_available": true,
         "previous_count": 1979,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 2,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "CNTX",
+          "NMRA"
+        ]
       }
     },
     "smh": {
@@ -474,7 +477,7 @@
       }
     },
     "igv": {
-      "count": 110,
+      "count": 114,
       "expected_count": 111,
       "minimum_count": 100,
       "source": "igv",
@@ -483,14 +486,26 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 110,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 7,
+        "removed_count": 3,
+        "added_tickers": [
+          "AMPL",
+          "FFIV",
+          "FIG",
+          "IOND",
+          "NTSK",
+          "OCTV",
+          "VIA"
+        ],
+        "removed_tickers": [
+          "APP",
+          "CRCL",
+          "LSPD"
+        ]
       }
     },
     "ibb": {
-      "count": 252,
+      "count": 253,
       "expected_count": 242,
       "minimum_count": 218,
       "source": "ibb",
@@ -499,14 +514,77 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 252,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 31,
+        "removed_count": 30,
+        "added_tickers": [
+          "AKTS",
+          "ALEC",
+          "ALMR",
+          "APMD",
+          "ARTV",
+          "ASMB",
+          "AVLN",
+          "BLTE",
+          "CAPR",
+          "CLYM",
+          "COAG",
+          "EPRX",
+          "EVMN",
+          "FATE",
+          "GENB",
+          "HELP",
+          "IVA",
+          "KARD",
+          "KLRA",
+          "LBRX",
+          "MANE",
+          "MPLT",
+          "PBLS",
+          "PVLA",
+          "SCTX",
+          "SGP",
+          "SPTX",
+          "STTK",
+          "TLSI",
+          "TRAX",
+          "VOR"
+        ],
+        "removed_tickers": [
+          "AARD",
+          "ADCT",
+          "ALVO",
+          "AVXL",
+          "BCYC",
+          "BDTX",
+          "BRKR",
+          "CATX",
+          "CDXS",
+          "CRBU",
+          "CSTL",
+          "FHTX",
+          "FLGT",
+          "GOSS",
+          "HUMA",
+          "LENZ",
+          "MRNA",
+          "NMRA",
+          "OPK",
+          "PEPG",
+          "QTRX",
+          "RGEN",
+          "SION",
+          "SNDX",
+          "STVN",
+          "TNYA",
+          "TRDA",
+          "TRLN",
+          "UPB",
+          "VYGR"
+        ]
       }
     },
     "ihi": {
-      "count": 53,
+      "count": 55,
       "expected_count": 54,
       "minimum_count": 49,
       "source": "ihi",
@@ -515,14 +593,17 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 53,
-        "added_count": 0,
+        "added_count": 2,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "ASST",
+          "AVR"
+        ],
         "removed_tickers": []
       }
     },
     "ihe": {
-      "count": 54,
+      "count": 57,
       "expected_count": 57,
       "minimum_count": 52,
       "source": "ihe",
@@ -531,14 +612,23 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 54,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 5,
+        "removed_count": 2,
+        "added_tickers": [
+          "ACRS",
+          "ANRO",
+          "BRVE",
+          "ETON",
+          "TRLV"
+        ],
+        "removed_tickers": [
+          "BIOA",
+          "EYPT"
+        ]
       }
     },
     "ihf": {
-      "count": 65,
+      "count": 68,
       "expected_count": 65,
       "minimum_count": 59,
       "source": "ihf",
@@ -547,14 +637,21 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 65,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 4,
+        "removed_count": 1,
+        "added_tickers": [
+          "GMRS",
+          "GRDN",
+          "NUTX",
+          "SNDA"
+        ],
+        "removed_tickers": [
+          "CYH"
+        ]
       }
     },
     "ita": {
-      "count": 52,
+      "count": 53,
       "expected_count": 52,
       "minimum_count": 47,
       "source": "ita",
@@ -563,14 +660,19 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 52,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 2,
+        "removed_count": 1,
+        "added_tickers": [
+          "AVEX",
+          "PKE"
+        ],
+        "removed_tickers": [
+          "SPCE"
+        ]
       }
     },
     "iyt": {
-      "count": 48,
+      "count": 47,
       "expected_count": 48,
       "minimum_count": 44,
       "source": "iyt",
@@ -580,13 +682,15 @@
         "baseline_available": true,
         "previous_count": 48,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "HTZ"
+        ]
       }
     },
     "iai": {
-      "count": 41,
+      "count": 42,
       "expected_count": 39,
       "minimum_count": 36,
       "source": "iai",
@@ -595,10 +699,15 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 41,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 2,
+        "removed_count": 1,
+        "added_tickers": [
+          "LCLN",
+          "SECZ"
+        ],
+        "removed_tickers": [
+          "MKTX"
+        ]
       }
     },
     "aiq": {
@@ -930,28 +1039,11 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 112,
-        "added_count": 7,
-        "removed_count": 8,
-        "added_tickers": [
-          "APA",
-          "BILL",
-          "BOL",
-          "GAZP",
-          "HNDL",
-          "NOK",
-          "S32"
-        ],
-        "removed_tickers": [
-          "AA",
-          "ANTO",
-          "CALM",
-          "LUN",
-          "MYNLD",
-          "PEP",
-          "QLG",
-          "TPL"
-        ]
+        "previous_count": 111,
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "volt": {
