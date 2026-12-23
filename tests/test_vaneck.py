@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import pytest
 from fastexcel import CalamineError
 
-from index_etfs.catalog import ETFConfig
+from index_etfs.catalog import ETF_CONFIGS, ETFConfig
 from index_etfs.outputs import write_metadata
 from index_etfs.providers import vaneck
 from index_etfs.providers.vaneck import load_vaneck_excel
@@ -23,7 +23,7 @@ URL = "https://www.vaneck.com/us/en/example/holdings/?fund=smh"
 
 def test_gdx_metadata_labels_the_us_listed_subset(tmp_path: Path) -> None:
     """Keep the GDX partial-coverage label in published metadata."""
-    write_metadata({"gdx": 32, "smh": 25}, tmp_path)
+    write_metadata({"gdx": 32, "smh": 25}, tmp_path, configs=ETF_CONFIGS)
 
     etfs = json.loads((tmp_path / "metadata/latest.json").read_text())["etfs"]
     assert etfs["gdx"]["scope_note"] == (

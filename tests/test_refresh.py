@@ -6,21 +6,17 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from index_etfs import catalog, holdings, outputs
+from index_etfs import holdings
 from index_etfs.catalog import ETFConfig
 
 
 @pytest.fixture
-def small_catalog(monkeypatch: pytest.MonkeyPatch) -> dict[str, ETFConfig]:
-    """Replace all shared catalog references with two small test ETFs."""
-    configs = {
+def small_catalog() -> dict[str, ETFConfig]:
+    """Supply two small test ETFs."""
+    return {
         "alpha": ETFConfig("https://example.com/alpha", "nasdaq", 3),
         "beta": ETFConfig("https://example.com/beta", "nasdaq", 2),
     }
-    monkeypatch.setattr(catalog, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(holdings, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(outputs, "ETF_CONFIGS", configs)
-    return configs
 
 
 def _holdings_for(config: ETFConfig) -> pl.DataFrame:
@@ -76,7 +72,6 @@ def test_refresh_failures_preserve_existing_generated_files(
 ) -> None:
     """Provider, validation, and staging errors do not publish partial outputs."""
     expected = _seed_outputs(tmp_path)
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
 
     def load(config: ETFConfig) -> pl.DataFrame:
         """Return provider data or fail at the selected refresh stage."""
@@ -101,7 +96,7 @@ def test_refresh_failures_preserve_existing_generated_files(
         else pytest.RaisesGroup(pytest.RaisesExc(error, match=message))
     )
     with expectation:
-        holdings.main()
+        holdings.refresh(small_catalog, tmp_path)
 
     assert _generated_snapshot(tmp_path) == expected
     _assert_no_staging_directories(tmp_path)
@@ -118,6 +113,7 @@ def test_refresh_reports_all_failed_feeds_without_publishing(
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     monkeypatch.chdir(tmp_path)
     small_catalog["beta"] = ETFConfig("https://example.com/beta", "ssga", 2)
+    monkeypatch.setattr(holdings, "ETF_CONFIGS", small_catalog)
 
     def load(config: ETFConfig) -> pl.DataFrame:
         if config.provider == "nasdaq":
@@ -146,7 +142,6 @@ def test_duplicate_heavy_source_fails_validation_before_membership_or_publicatio
 ) -> None:
     """Duplicate collapse below the minimum count preserves old files."""
     expected = _seed_outputs(tmp_path)
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
 
     def load(config: ETFConfig) -> pl.DataFrame:
         """Return enough duplicate provider rows to fail after unique cleanup."""
@@ -165,7 +160,7 @@ def test_duplicate_heavy_source_fails_validation_before_membership_or_publicatio
         pytest.RaisesExc(ValueError, match="ALPHA returned 1 rows; expected at least 3"),
         pytest.RaisesExc(ValueError, match="BETA returned 1 rows; expected at least 2"),
     ):
-        holdings.main()
+        holdings.refresh(small_catalog, tmp_path)
 
     assert _generated_snapshot(tmp_path) == expected
     _assert_no_staging_directories(tmp_path)
@@ -177,7 +172,6 @@ def test_successful_refresh_writes_tickers_and_symbol_keyed_metadata(
     small_catalog: dict[str, ETFConfig],
 ) -> None:
     """A successful refresh publishes ticker files and ETF-keyed metadata."""
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
     monkeypatch.setattr(holdings, "load_holdings", _holdings_for)
     replaced_targets: list[str] = []
     original_replace = Path.replace
@@ -189,7 +183,7 @@ def test_successful_refresh_writes_tickers_and_symbol_keyed_metadata(
 
     monkeypatch.setattr(Path, "replace", record_replace)
 
-    holdings.main()
+    holdings.refresh(small_catalog, tmp_path)
 
     assert replaced_targets[-1] == "metadata/latest.json"
     assert (tmp_path / "tickers" / "alpha.txt").read_text() == "AAA\nAAPL\nMISSING\n"
@@ -236,7 +230,6 @@ def test_metadata_replace_failure_propagates_after_ticker_publication(
 ) -> None:
     """Metadata is replaced last, so its failure leaves old metadata intact."""
     old_outputs = _seed_outputs(tmp_path)
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
     monkeypatch.setattr(holdings, "load_holdings", _holdings_for)
     original_replace = Path.replace
     replaced_targets: list[str] = []
@@ -252,7 +245,7 @@ def test_metadata_replace_failure_propagates_after_ticker_publication(
     monkeypatch.setattr(Path, "replace", fail_metadata_replace)
 
     with pytest.raises(OSError, match="metadata replace failure"):
-        holdings.main()
+        holdings.refresh(small_catalog, tmp_path)
 
     assert replaced_targets[-1] == "metadata/latest.json"
     assert (tmp_path / "metadata" / "latest.json").read_bytes() == old_outputs[
