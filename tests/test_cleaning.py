@@ -6,6 +6,14 @@ import pytest
 from index_etfs.sources import filter_and_clean
 
 
+def test_shared_cleaning_does_not_apply_ssga_name_rules() -> None:
+    """Keep source-specific name filters out of shared cleaning."""
+    holdings = pl.DataFrame(
+        {"Ticker": ["FUT"], "Name": ["S+P EMINI COM SER DEC26"]}
+    )
+    assert filter_and_clean(holdings, "nasdaq")["Ticker"].to_list() == ["FUT"]
+
+
 def test_filter_and_clean_collapses_duplicate_rows_and_reports_count(capsys: pytest.CaptureFixture[str]) -> None:
     """Collapse repeated ticker rows and report their count and provider."""
     # Arrange

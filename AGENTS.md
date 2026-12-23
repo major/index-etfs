@@ -9,7 +9,7 @@ Downloads public ETF/index holdings and writes ticker lists for humans.
 - Python 3.15, `uv`, Polars
 - CLI: `uv run get-holdings`
 - Main code: `src/index_etfs/holdings.py`
-- Tests: `tests/test_holdings.py`, `tests/test_catalog.py`, `tests/test_provider_contracts.py`, `tests/test_vaneck.py`, `tests/test_ssga_sectors.py`, and provider tests including `test_{amplify,ark,capforce,firsttrust,globalx,invesco,vanguard}.py` and `test_specialty_csv.py` (FlexShares and Tema); fixtures in `tests/fixtures/`.
+- Contributor setup and fund checklist: `CONTRIBUTING.md`.
 
 ## Progressive discovery
 
@@ -23,7 +23,7 @@ Do not read the whole repo first. Start here:
    - Provider modules: `src/index_etfs/providers/` (downloads, parsing, provider-specific filters, including CapForce).
    - `src/index_etfs/outputs.py`: ticker and metadata writers.
    - `src/index_etfs/holdings.py`: public API and CLI orchestration.
-3. **Tests for behavior**: `tests/test_holdings.py`.
+3. **Tests for behavior**: `tests/test_<provider>.py`, `tests/test_refresh.py`, and `tests/test_outputs.py`; offline fixtures in `tests/fixtures/`.
 4. **CI/update behavior** only if needed: `.github/workflows/ci.yml`, `.github/workflows/data-refresh.yml`.
 5. **Generated data** only when changing data output: `tickers/*.txt` and `metadata/*.json`.
 
@@ -38,7 +38,8 @@ src/index_etfs/http.py       bounded retries for safe, read-only HTTP requests
 src/index_etfs/changes.py    membership diagnostics against published ticker snapshots
 src/index_etfs/outputs.py    ticker and metadata writers
 src/index_etfs/holdings.py   public API and CLI entry point
-tests/test_holdings.py       mocked unit tests; no network required
+tests/test_<provider>.py    offline adapter tests
+tests/test_refresh.py       staged refresh integration tests
 tickers/*.txt                plain ticker outputs, one ticker per line
 metadata/*.json              latest counts/timestamps; `etfs` keyed by ETF symbol
 .github/workflows/ci.yml     lint + tests on PR/push

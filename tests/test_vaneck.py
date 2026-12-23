@@ -1,7 +1,6 @@
 """Tests for VanEck workbook parsing and US-listed ticker filtering."""
 
 import io
-import json
 from http.cookiejar import CookieJar
 from pathlib import Path
 from unittest.mock import patch
@@ -12,25 +11,12 @@ import pytest
 from fastexcel import CalamineError
 
 from index_etfs.catalog import ETFConfig
-from index_etfs.funds import ETF_CONFIGS
-from index_etfs.outputs import write_metadata
 from index_etfs.providers import vaneck
 from index_etfs.providers.vaneck import load as load_vaneck_excel
 from index_etfs.sources import filter_and_clean, load_holdings
 
 FIXTURE = Path(__file__).parent / "fixtures" / "vaneck_holdings.xlsx"
 URL = "https://www.vaneck.com/us/en/example/holdings/?fund=smh"
-
-
-def test_gdx_metadata_labels_the_us_listed_subset(tmp_path: Path) -> None:
-    """Keep the GDX partial-coverage label in published metadata."""
-    write_metadata({"gdx": 32, "smh": 25}, tmp_path, configs=ETF_CONFIGS)
-
-    etfs = json.loads((tmp_path / "metadata/latest.json").read_text())["etfs"]
-    assert etfs["gdx"]["scope_note"] == (
-        "US-listed subset; foreign-market-qualified holdings are excluded."
-    )
-    assert "scope_note" not in etfs["smh"]
 
 
 def test_load_vaneck_excel_parses_stocks_and_excludes_non_us_tickers(

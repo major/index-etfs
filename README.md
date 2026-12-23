@@ -44,20 +44,17 @@ SMH tracks the MVIS US Listed Semiconductor 25 Index. GDX tracks the MarketVecto
 
 FFTY tracks the IBD 50 Index. The FFTY files list the equity holdings published on the official CapForce fund page. They are not a separate official IBD 50 constituent list.
 
-The Invesco S&P 500 Quality ETF (SPHQ) is included in the refresh. It writes `tickers/sphq.txt` with about 97 equity tickers from the fund's holdings, not an official S&P 500 Quality Index constituent list.
+The Invesco factor-fund files contain fund holdings, not official index constituent lists.
 
-The refresh also includes Invesco's S&P 500 High Beta ETF (SPHB) and S&P 500 Low Volatility ETF (SPLV). Each produces about 100 equity tickers from fund holdings, not an official index constituent list.
-
-| ETF | Refresh output |
-|---|---|
-| SPHB | `tickers/sphb.txt` |
-| SPLV | `tickers/splv.txt` |
+| Index | ETF | Plain tickers | Approx. count |
+|---|---|---|---:|
+| S&P 500 Quality | SPHQ | [sphq.txt](tickers/sphq.txt) | ~97 |
+| S&P 500 High Beta | SPHB | [sphb.txt](tickers/sphb.txt) | ~100 |
+| S&P 500 Low Volatility | SPLV | [splv.txt](tickers/splv.txt) | ~100 |
 
 ## 🌐 Market-group funds
 
-The catalog has 64 holdings configurations. The market-group request contains 59 symbols: 55 supported holdings feeds and four explicit non-equity exclusions. The 55 feeds comprise 13 funds already shown in the download table and 42 newly configured funds. The other nine catalog entries are SPY, MDY, SPSM, QQQ, IWM, FFTY, SPHQ, SPHB, and SPLV.
-
-The table below links to local ticker files for the 42 newly configured funds. Together with the existing links above, they cover all 55 supported market-group funds.
+The catalog supports 64 holdings feeds. Of the 55 covered market-group funds, 13 are in the download tables above and the other 42 are listed here.
 
 | Issuer | Fund | Plain tickers |
 |---|---|---|
@@ -104,9 +101,9 @@ The table below links to local ticker files for the 42 newly configured funds. T
 | Vanguard | VNQ | [plain](tickers/vnq.txt) |
 | Amplify | BLOK | [plain](tickers/blok.txt) |
 
-The request also named four funds that are not equity holdings feeds. `IBIT` has Bitcoin exposure, `USO` has oil futures exposure, `UGA` has gasoline futures exposure, and `UNG` has natural gas futures exposure. These are recorded in `MARKET_GROUP_EXCLUSIONS` in `src/index_etfs/funds.py` and are not downloaded.
+Four non-equity funds are excluded: `IBIT` (Bitcoin), `USO` (oil futures), `UGA` (gasoline futures), and `UNG` (natural gas futures).
 
-The `-us` suffix is a configured output name for a filtered subset. It is not a certified US exchange classification or a complete holdings list. Some providers' symbol formats are used to omit foreign-market-qualified rows, so those foreign holdings do not appear in the subset. Global X holdings are dated snapshots found within a bounded date window. Tema's official product page supplies the current dated holdings CSV link. The new provider families use official holdings sources from Invesco, ARK, Global X, Vanguard, First Trust, FlexShares, Tema, and Amplify.
+A filtered subset is not a certified US exchange classification or a complete holdings list. Some providers' symbol formats are used to omit foreign-market-qualified rows. Global X holdings are dated snapshots found within a bounded date window. Tema's official product page supplies the current dated holdings CSV link.
 
 Filters vary by provider and are not a universal equity-classification test. Some parsers remove cash, currency, futures, or other non-equity rows when the source exposes enough information. The iShares behavior keeps USD-denominated rows only, as it does for the existing IWM output; USD currency does not prove that a holding is an equity, and other-currency rows are omitted. BLOK includes listed fund positions without looking through to their holdings. VNQ keeps `EQ` rows but excludes underlying fund positions without lookthrough.
 
@@ -129,15 +126,9 @@ Ticker files and metadata are prepared in a temporary directory before publicati
 
 Holdings downloads retry selected transient failures up to three times. Each attempt uses a 30-second socket timeout, with short waits capped at five seconds. This is not a total refresh deadline. Permanent HTTP errors and parsing errors fail without retries.
 
-## Adding an index
+## Contributing
 
-- Start with a representative source file and check its terms of use. ETF holdings, including SPDR sector holdings, are proxies for index membership, not official constituent lists. Nasdaq-100 currently uses a direct Nasdaq endpoint rather than QQQ holdings.
-- Add a configuration in `src/index_etfs/funds.py` with a positive expected count and a safe, unique ETF symbol.
-- Reuse a provider only when its format matches. Supported providers are SSGA, iShares, Nasdaq, VanEck, Invesco, ARK, Global X, Vanguard, First Trust, FlexShares, Tema, Amplify, and CapForce. Each provider module under `src/index_etfs/providers/` exposes `load(url)` and applies its own filters. `src/index_etfs/sources.py` dispatches to providers and applies shared ticker cleaning.
-- Check filtering carefully. SSGA removes futures-like names and CONTRA rights, and keeps USD rows; iShares keeps USD-denominated rows, which does not prove a row is an equity. VanEck uses its stock asset-class field and removes cash and foreign-qualified rows. Other providers apply source-specific cash, security-type, classification, or ticker-format filters. These are not exhaustive exchange or equity classifications.
-- Add a tiny offline fixture and parser test, update provider contract coverage where needed, run `uv run ruff check .` and `uv run pytest`, then check matching ticker and metadata outputs in a separate data refresh.
-
-Provider holdings pages are publicly accessible, but public access does not grant a redistribution license. Check the provider's terms before using or republishing source data.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and how to add a fund or provider.
 
 ## 🔎 Track changes
 
