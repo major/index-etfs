@@ -25,7 +25,7 @@ def _is_flexshares_cash_name(name: str) -> bool:
     }
 
 
-def load_flexshares_csv(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Fetch FlexShares holdings and return only valid equity ticker symbols."""
     request = urllib.request.Request(url, headers={"User-Agent": SPECIALTY_USER_AGENT})
     payload = fetch_bytes(request)

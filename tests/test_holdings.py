@@ -13,9 +13,9 @@ from index_etfs.catalog import ETFConfig, validate_count
 from index_etfs.holdings import get_etf_holdings
 from index_etfs.outputs import save_holdings, write_metadata
 from index_etfs.providers._common import FIREFOX_HEADERS, read_url
-from index_etfs.providers.ishares import load_ishares_csv
-from index_etfs.providers.nasdaq import load_nasdaq_json
-from index_etfs.providers.ssga import load_ssga_excel
+from index_etfs.providers.ishares import load as load_ishares_csv
+from index_etfs.providers.nasdaq import load as load_nasdaq_json
+from index_etfs.providers.ssga import load as load_ssga_excel
 from index_etfs.sources import filter_and_clean, load_holdings
 
 
@@ -195,24 +195,31 @@ def sample_ishares_data() -> pl.DataFrame:
         {
             "Ticker": ["AAPL", "MSFT", "-", "GOOGL"],
             "Name": ["Apple Inc", "Microsoft", "Cash", "Alphabet"],
-            "Weight": [2.5, 2.0, 0.1, 1.8],
+            "Weight (%)": [2.5, 2.0, 0.1, 1.8],
             "Market Currency": ["USD", "USD", "USD", "GBP"],
         }
     )
 
 
 @pytest.mark.parametrize(
-    ("provider", "rows", "expected"),
+    ("provider", "rows", "reader", "expected"),
     [
-        ("ssga", "sample_ssga_data", ["AAPL", "GOOGL", "MSFT"]),
-        ("ishares", "sample_ishares_data", ["AAPL", "MSFT"]),
-        ("nasdaq", None, ["AAPL", "GOOGL", "MSFT"]),
+        ("ssga", "sample_ssga_data", "read_excel", ["AAPL", "GOOGL", "MSFT"]),
+        ("ishares", "sample_ishares_data", "read_csv", ["AAPL", "MSFT"]),
     ],
 )
-def test_filter_and_clean(provider: str, rows: str | None, expected: list[str], request: pytest.FixtureRequest) -> None:
-    df = request.getfixturevalue(rows) if rows else pl.DataFrame({"Ticker": ["MSFT", "", "AAPL", "GOOGL"]})
+def test_provider_filters_exclude_placeholders_and_non_usd_rows(
+    provider: str, rows: str, reader: str, expected: list[str], request: pytest.FixtureRequest
+) -> None:
+    module = f"index_etfs.providers.{provider}"
+    df = request.getfixturevalue(rows)
+    with (
+        patch(f"{module}.read_url", return_value=io.BytesIO()),
+        patch(f"{module}.pl.{reader}", return_value=df),
+    ):
+        holdings = load_holdings(ETFConfig("https://example.com/holdings", provider, 1))
 
-    assert filter_and_clean(df, provider).to_dict(as_series=False) == {"Ticker": expected}
+    assert sorted(holdings["Ticker"].to_list()) == expected
 
 
 def test_filter_and_clean_handles_empty_dataframe() -> None:
@@ -224,7 +231,7 @@ def test_filter_and_clean_handles_empty_dataframe() -> None:
 @patch("index_etfs.providers.ssga.read_url", return_value=io.BytesIO())
 @patch("index_etfs.providers.ssga.pl.read_excel")
 def test_load_ssga_excel_handles_polars_shapes(mock_read_excel: MagicMock, _mock_read_url: MagicMock) -> None:
-    df = pl.DataFrame({"Ticker": ["AAPL"]})
+    df = pl.DataFrame({"Ticker": ["AAPL"], "Local Currency": ["USD"]})
     mock_read_excel.side_effect = [{"Sheet1": df}, df]
 
     assert load_ssga_excel("https://example.com/file.xlsx").equals(df)

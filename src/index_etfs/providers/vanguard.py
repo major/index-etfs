@@ -13,7 +13,7 @@ US_TICKER_PATTERN = r"[A-Z][A-Z0-9]*(?:[.-][A-Z])?"
 REQUIRED_HOLDING_FIELDS = ("securityMainType",)
 
 
-def load_vanguard_json(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Fetch Vanguard holdings and return valid US-style equity tickers."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     payload = json.loads(fetch_bytes(request))

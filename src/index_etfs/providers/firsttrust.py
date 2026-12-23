@@ -94,7 +94,7 @@ def _normalize_ticker(identifier: str) -> str | None:
     return ticker
 
 
-def load_firsttrust_html(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Fetch First Trust's rendered holdings table and return US-style equities."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     parser = _HoldingsTableParser()

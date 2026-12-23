@@ -7,7 +7,7 @@ import polars as pl
 from ._common import read_url
 
 
-def load_nasdaq_json(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Load Nasdaq-100 symbols from Nasdaq's public JSON endpoint."""
     rows = json.load(read_url(url)).get("data", {}).get("data", {}).get("rows")
     if not rows:

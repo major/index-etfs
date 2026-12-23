@@ -14,7 +14,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; index-etfs/1.0)"
 REQUIRED_HOLDING_FIELDS = ("ticker", "securityTypeCode", "currency")
 
 
-def load_invesco_json(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Fetch Invesco holdings and return valid US-style equity tickers."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     payload = json.loads(fetch_bytes(request))

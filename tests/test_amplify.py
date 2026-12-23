@@ -6,7 +6,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.providers.amplify import load_amplify_json
+from index_etfs.providers.amplify import load as load_amplify_json
 
 AMPLIFY_URL = (
     "https://firestore.googleapis.com/v1/projects/amplify-etfs-data-feed/"

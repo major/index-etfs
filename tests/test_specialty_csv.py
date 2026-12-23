@@ -5,8 +5,8 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.providers.flexshares import load_flexshares_csv
-from index_etfs.providers.tema import load_tema_csv
+from index_etfs.providers.flexshares import load as load_flexshares_csv
+from index_etfs.providers.tema import load as load_tema_csv
 
 FLEXSHARES_HEADER = (
     "Date,CUSIP,ISIN,SEDOL,Name,Ticker,Market Value-Local,Market Value-Base,"

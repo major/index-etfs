@@ -2,7 +2,6 @@
 
 import io
 import json
-from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,9 +10,9 @@ import pytest
 
 from index_etfs import sources
 from index_etfs.catalog import ETFConfig
-from index_etfs.providers.ishares import load_ishares_csv
-from index_etfs.providers.nasdaq import load_nasdaq_json
-from index_etfs.providers.ssga import load_ssga_excel
+from index_etfs.providers.ishares import load as load_ishares_csv
+from index_etfs.providers.nasdaq import load as load_nasdaq_json
+from index_etfs.providers.ssga import load as load_ssga_excel
 from index_etfs.sources import filter_and_clean
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -121,60 +120,30 @@ def test_load_ishares_csv_rejects_missing_weight_columns() -> None:
 
 
 @pytest.mark.parametrize(
-    ("provider", "loader_name"),
+    "provider",
     [
-        ("invesco", "load_invesco_json"),
-        ("ark", "load_ark_csv"),
-        ("globalx", "load_globalx_csv"),
-        ("vanguard", "load_vanguard_json"),
-        ("firsttrust", "load_firsttrust_html"),
-        ("flexshares", "load_flexshares_csv"),
-        ("tema", "load_tema_csv"),
-        ("amplify", "load_amplify_json"),
-        ("capforce", "load_capforce_html"),
+        "ssga",
+        "ishares",
+        "nasdaq",
+        "vaneck",
+        "invesco",
+        "ark",
+        "globalx",
+        "vanguard",
+        "firsttrust",
+        "flexshares",
+        "tema",
+        "amplify",
+        "capforce",
     ],
 )
-def test_load_holdings_dispatches_new_providers(provider: str, loader_name: str) -> None:
-    """Call the loader assigned to each newly supported provider key."""
-    # Arrange
-    url = "https://example.com/holdings"
-    config = ETFConfig(
-        url=url,
-        provider=provider,
-        expected_count=1,
-    )
+def test_load_holdings_dispatches_to_provider_adapter(provider: str) -> None:
+    """Use the adapter for each configured provider."""
+    config = ETFConfig("https://example.com/holdings", provider, 1)
     expected = pl.DataFrame({"Ticker": ["AAA"]})
-    loader_names = [
-        "load_ssga_excel",
-        "load_vaneck_excel",
-        "load_ishares_csv",
-        "load_nasdaq_json",
-        "load_invesco_json",
-        "load_ark_csv",
-        "load_globalx_csv",
-        "load_vanguard_json",
-        "load_firsttrust_html",
-        "load_flexshares_csv",
-        "load_tema_csv",
-        "load_amplify_json",
-        "load_capforce_html",
-    ]
-
-    # Act
-    with ExitStack() as stack:
-        mocks = {
-            name: stack.enter_context(patch.object(sources, name, return_value=expected))
-            for name in loader_names
-        }
-        holdings = sources.load_holdings(config)
-
-    # Assert
-    assert holdings is expected
-    for name, mock_loader in mocks.items():
-        if name == loader_name:
-            mock_loader.assert_called_once_with(url)
-        else:
-            mock_loader.assert_not_called()
+    with patch(f"index_etfs.providers.{provider}.load", return_value=expected) as load:
+        assert sources.load_holdings(config) is expected
+    load.assert_called_once_with(config.url)
 
 
 def test_load_nasdaq_json_normalizes_only_provider_symbols() -> None:

@@ -5,7 +5,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.providers.ark import load_ark_csv
+from index_etfs.providers.ark import load as load_ark_csv
 
 CSV_HEADER = "date,fund,company,ticker,cusip,shares,market value ($),weight (%)\n"
 

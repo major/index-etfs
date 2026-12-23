@@ -26,7 +26,7 @@ def _required_string(fields: dict[str, Any], name: str) -> str:
     return value["stringValue"]
 
 
-def load_amplify_json(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Fetch Amplify holdings and return valid listed equity and fund tickers."""
     request = urllib.request.Request(url, headers={"User-Agent": AMPLIFY_USER_AGENT})
     payload = json.loads(fetch_bytes(request).decode("utf-8"))
