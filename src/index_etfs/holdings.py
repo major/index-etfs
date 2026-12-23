@@ -7,8 +7,9 @@ from tempfile import TemporaryDirectory
 
 import polars as pl
 
-from .catalog import ETF_CONFIGS, ETFConfig, validate_catalog, validate_count
+from .catalog import ETFConfig, validate_catalog, validate_count
 from .changes import compare_membership
+from .funds import ETF_CONFIGS
 from .outputs import save_holdings, write_metadata
 from .sources import filter_and_clean, load_holdings
 

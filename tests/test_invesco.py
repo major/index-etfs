@@ -8,7 +8,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.catalog import ETF_CONFIGS
+from index_etfs.funds import ETF_CONFIGS
 from index_etfs.providers.invesco import load as load_invesco_json
 from index_etfs.sources import load_holdings
 

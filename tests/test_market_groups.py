@@ -2,7 +2,7 @@
 
 import pytest
 
-from index_etfs.catalog import (
+from index_etfs.funds import (
     ETF_CONFIGS,
     MARKET_GROUP_EXCLUSIONS,
     UNQUALIFIED_TICKER_SCOPE,

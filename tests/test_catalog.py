@@ -2,13 +2,14 @@
 
 import pytest
 
-from index_etfs import catalog, holdings
+from index_etfs import holdings
 from index_etfs.catalog import ETFConfig, validate_catalog
+from index_etfs.funds import ETF_CONFIGS
 
 
 def test_validate_catalog_accepts_current_configuration() -> None:
     """The runtime catalog and safe punctuation satisfy output contracts."""
-    validate_catalog(catalog.ETF_CONFIGS)
+    validate_catalog(ETF_CONFIGS)
     validate_catalog(
         {
             "safe_name-1": ETFConfig(
@@ -123,7 +124,7 @@ def test_main_rejects_invalid_catalog_before_fetching_or_writing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Main must validate the catalog before any fetch or output operation."""
-    configs = dict(catalog.ETF_CONFIGS)
+    configs = dict(ETF_CONFIGS)
     config = configs["spy"]
     configs["spy"] = ETFConfig(
         config.url,
