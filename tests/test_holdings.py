@@ -8,8 +8,9 @@ from unittest.mock import MagicMock, patch
 import polars as pl
 import pytest
 
-from index_etfs import catalog, holdings
+from index_etfs import holdings
 from index_etfs.catalog import ETFConfig, validate_count
+from index_etfs.funds import ETF_CONFIGS
 from index_etfs.holdings import get_etf_holdings
 from index_etfs.outputs import save_holdings, write_metadata
 from index_etfs.providers._common import FIREFOX_HEADERS, read_url
@@ -21,7 +22,7 @@ from index_etfs.sources import filter_and_clean, load_holdings
 
 def test_etf_config_registry_keys_preserve_order() -> None:
     """Keep configured ETF symbols and their iteration order stable."""
-    assert list(catalog.ETF_CONFIGS) == [
+    assert list(ETF_CONFIGS) == [
         "spy",
         "mdy",
         "spsm",
@@ -129,7 +130,7 @@ def test_etf_config_registry_keys_preserve_order() -> None:
 )
 def test_etf_config_registry_lookup(symbol: str, expected: ETFConfig) -> None:
     """Keep representative ETF configuration lookups unchanged."""
-    assert catalog.ETF_CONFIGS[symbol] == expected
+    assert ETF_CONFIGS[symbol] == expected
 
 
 @pytest.mark.parametrize(
@@ -161,7 +162,7 @@ def test_spdr_sector_etf_config(symbol: str, expected_count: int) -> None:
     )
 
     # Act
-    actual = catalog.ETF_CONFIGS[symbol]
+    actual = ETF_CONFIGS[symbol]
 
     # Assert
     assert actual == expected
@@ -172,9 +173,9 @@ def test_etf_config_registry_rejects_mutation(operation: str) -> None:
     """Reject item assignment and deletion on the ETF configuration registry."""
     with pytest.raises(TypeError):
         if operation == "assignment":
-            catalog.ETF_CONFIGS["spy"] = catalog.ETF_CONFIGS["mdy"]
+            ETF_CONFIGS["spy"] = ETF_CONFIGS["mdy"]
         else:
-            del catalog.ETF_CONFIGS["spy"]
+            del ETF_CONFIGS["spy"]
 
 
 @pytest.fixture
@@ -297,14 +298,14 @@ def test_save_holdings_writes_ticker_output_without_watchlists(tmp_path: Path) -
 def test_write_metadata(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Write metadata to the requested path or the current working directory."""
     # Arrange / Act
-    write_metadata({"spy": 503}, tmp_path, configs=catalog.ETF_CONFIGS)
+    write_metadata({"spy": 503}, tmp_path, configs=ETF_CONFIGS)
     monkeypatch.chdir(tmp_path)
-    write_metadata({"qqq": 100}, configs=catalog.ETF_CONFIGS)
+    write_metadata({"qqq": 100}, configs=ETF_CONFIGS)
 
     # Assert
     metadata = json.loads((tmp_path / "metadata" / "latest.json").read_text())
     assert metadata["generated_at"].endswith("Z")
-    assert metadata["etfs"]["qqq"]["source_url"] == catalog.ETF_CONFIGS["qqq"].url
+    assert metadata["etfs"]["qqq"]["source_url"] == ETF_CONFIGS["qqq"].url
 
 
 def test_write_metadata_includes_membership_changes_by_etf_symbol(
@@ -325,7 +326,7 @@ def test_write_metadata_includes_membership_changes_by_etf_symbol(
     write_metadata(
         {"spy": 503},
         tmp_path,
-        configs=catalog.ETF_CONFIGS,
+        configs=ETF_CONFIGS,
         details={"spy": {"membership_changes": membership_changes}},
     )
 
@@ -348,7 +349,7 @@ def test_get_etf_holdings_uses_only_provider_and_writes_tickers(
     result = get_etf_holdings("QQQ", tmp_path)
 
     # Assert
-    load.assert_called_once_with(catalog.ETF_CONFIGS["qqq"])
+    load.assert_called_once_with(ETF_CONFIGS["qqq"])
     assert result.height == 90
     assert (tmp_path / "tickers" / "qqq.txt").read_text().startswith("TICK000\n")
     assert not (tmp_path / "watchlists").exists()
@@ -361,10 +362,10 @@ def test_get_etf_holdings_rejects_unknown_symbol() -> None:
 
 def test_validate_count_rejects_empty_and_tiny_results() -> None:
     with pytest.raises(ValueError, match="zero rows"):
-        validate_count("spy", catalog.ETF_CONFIGS["spy"], 0)
+        validate_count("spy", ETF_CONFIGS["spy"], 0)
     with pytest.raises(ValueError, match="expected at least"):
-        validate_count("iwm", catalog.ETF_CONFIGS["iwm"], 1799)
-    validate_count("iwm", catalog.ETF_CONFIGS["iwm"], 1800)
+        validate_count("iwm", ETF_CONFIGS["iwm"], 1799)
+    validate_count("iwm", ETF_CONFIGS["iwm"], 1800)
 
 
 def test_validate_count_uses_explicit_floor_for_volatile_small_subset() -> None:
@@ -373,7 +374,7 @@ def test_validate_count_uses_explicit_floor_for_volatile_small_subset() -> None:
     lit_actual_count = 6
 
     # Act / Assert
-    config = catalog.ETF_CONFIGS["lit"]
+    config = ETF_CONFIGS["lit"]
     validate_count("lit", config, lit_actual_count)
     with pytest.raises(ValueError, match="expected at least 6"):
         validate_count("lit", config, 5)
@@ -389,7 +390,7 @@ def test_write_metadata_reports_lit_floor_without_changing_expectation(
     results = {"lit": 6, "smh": 25}
 
     # Act
-    write_metadata(results, tmp_path, configs=catalog.ETF_CONFIGS)
+    write_metadata(results, tmp_path, configs=ETF_CONFIGS)
 
     # Assert
     etfs = json.loads((tmp_path / "metadata" / "latest.json").read_text())["etfs"]
@@ -407,7 +408,7 @@ def test_validate_count_default_minimum_boundary(symbol: str, minimum: int) -> N
     below_minimum = minimum - 1
 
     # Act / Assert
-    config = catalog.ETF_CONFIGS[symbol]
+    config = ETF_CONFIGS[symbol]
     with pytest.raises(ValueError, match=f"expected at least {minimum}"):
         validate_count(symbol, config, below_minimum)
     assert validate_count(symbol, config, minimum) is None

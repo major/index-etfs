@@ -17,7 +17,8 @@ Do not read the whole repo first. Start here:
 
 1. **User-facing shape**: `README.md` for outputs and install/run commands.
 2. **Config/flow**:
-   - `src/index_etfs/catalog.py`: `ETF_CONFIGS`, expected counts, validation.
+   - `src/index_etfs/funds.py`: `ETF_CONFIGS`, expected counts, and exclusions.
+   - `src/index_etfs/catalog.py`: config type and validation.
    - `src/index_etfs/sources.py`: provider dispatch and common cleaning.
    - Provider modules: `src/index_etfs/providers/` (downloads, parsing, provider-specific filters, including CapForce).
    - `src/index_etfs/outputs.py`: ticker and metadata writers.
@@ -29,7 +30,8 @@ Do not read the whole repo first. Start here:
 ## Layout
 
 ```text
-src/index_etfs/catalog.py    ETF config and count validation
+src/index_etfs/funds.py      immutable fund inventory and scope notes
+src/index_etfs/catalog.py    ETF config type and count validation
 src/index_etfs/sources.py    provider dispatch and common cleaning
 src/index_etfs/providers/    provider downloads, parsing, and provider-specific filters
 src/index_etfs/http.py       bounded retries for safe, read-only HTTP requests
@@ -59,7 +61,7 @@ uv run get-holdings          # networked; rewrites ticker files
 - Prefer `pathlib.Path`, stdlib HTTP, and Polars already used here.
 - Do not add providers or dependencies unless the requested ETF needs them.
 - Tests should mock network/provider reads; avoid live HTTP in unit tests.
-- The catalog supports 64 feeds from 13 providers; market-group exclusions are in `catalog.py`.
+- The catalog supports 64 feeds from 13 providers; market-group exclusions are in `funds.py`.
 - SSGA cleanup excludes names ending in a futures month code and two-digit contract year, and names starting with "CONTRA " (contingent value rights with made-up tickers, e.g. 2602335D for Hologic); this is not exhaustive equity classification.
 - VanEck workbooks use a cookie-enabled download, a third-row header, and an `Asset Class` stock filter. GDX outputs only the US-listed subset, documented by `scope_note` in metadata.
 - `tests/test_membership.py` covers change diagnostics; `tests/test_scale.py` runs 15 overlapping synthetic configurations offline.

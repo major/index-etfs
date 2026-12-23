@@ -104,7 +104,7 @@ The table below links to local ticker files for the 42 newly configured funds. T
 | Vanguard | VNQ | [plain](tickers/vnq.txt) |
 | Amplify | BLOK | [plain](tickers/blok.txt) |
 
-The request also named four funds that are not equity holdings feeds. `IBIT` has Bitcoin exposure, `USO` has oil futures exposure, `UGA` has gasoline futures exposure, and `UNG` has natural gas futures exposure. These are recorded in `MARKET_GROUP_EXCLUSIONS` in `src/index_etfs/catalog.py` and are not downloaded.
+The request also named four funds that are not equity holdings feeds. `IBIT` has Bitcoin exposure, `USO` has oil futures exposure, `UGA` has gasoline futures exposure, and `UNG` has natural gas futures exposure. These are recorded in `MARKET_GROUP_EXCLUSIONS` in `src/index_etfs/funds.py` and are not downloaded.
 
 The `-us` suffix is a configured output name for a filtered subset. It is not a certified US exchange classification or a complete holdings list. Some providers' symbol formats are used to omit foreign-market-qualified rows, so those foreign holdings do not appear in the subset. Global X holdings are dated snapshots found within a bounded date window. Tema's official product page supplies the current dated holdings CSV link. The new provider families use official holdings sources from Invesco, ARK, Global X, Vanguard, First Trust, FlexShares, Tema, and Amplify.
 
@@ -132,7 +132,7 @@ Holdings downloads retry selected transient failures up to three times. Each att
 ## Adding an index
 
 - Start with a representative source file and check its terms of use. ETF holdings, including SPDR sector holdings, are proxies for index membership, not official constituent lists. Nasdaq-100 currently uses a direct Nasdaq endpoint rather than QQQ holdings.
-- Add a configuration in `src/index_etfs/catalog.py` with a positive expected count and safe, unique output names.
+- Add a configuration in `src/index_etfs/funds.py` with a positive expected count and a safe, unique ETF symbol.
 - Reuse a provider only when its format matches. Supported providers are SSGA, iShares, Nasdaq, VanEck, Invesco, ARK, Global X, Vanguard, First Trust, FlexShares, Tema, Amplify, and CapForce. Each provider module under `src/index_etfs/providers/` exposes `load(url)` and applies its own filters. `src/index_etfs/sources.py` dispatches to providers and applies shared ticker cleaning.
 - Check filtering carefully. SSGA removes futures-like names and CONTRA rights, and keeps USD rows; iShares keeps USD-denominated rows, which does not prove a row is an equity. VanEck uses its stock asset-class field and removes cash and foreign-qualified rows. Other providers apply source-specific cash, security-type, classification, or ticker-format filters. These are not exhaustive exchange or equity classifications.
 - Add a tiny offline fixture and parser test, update provider contract coverage where needed, run `uv run ruff check .` and `uv run pytest`, then check matching ticker and metadata outputs in a separate data refresh.

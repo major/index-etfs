@@ -11,7 +11,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import pytest
 from fastexcel import CalamineError
 
-from index_etfs.catalog import ETF_CONFIGS, ETFConfig
+from index_etfs.catalog import ETFConfig
+from index_etfs.funds import ETF_CONFIGS
 from index_etfs.outputs import write_metadata
 from index_etfs.providers import vaneck
 from index_etfs.providers.vaneck import load as load_vaneck_excel
