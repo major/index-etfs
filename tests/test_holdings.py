@@ -391,8 +391,8 @@ def test_write_metadata_reports_lit_floor_without_changing_expectation(
     assert etfs["smh"]["minimum_count"] == 23
 
 
-@pytest.mark.parametrize(("symbol", "minimum"), [("smh", 23), ("gdx", 29)])
-def test_validate_count_vaneck_minimum_boundary(symbol: str, minimum: int) -> None:
+@pytest.mark.parametrize(("symbol", "minimum"), [("smh", 23), ("gdx", 29), ("xme", 31)])
+def test_validate_count_default_minimum_boundary(symbol: str, minimum: int) -> None:
     """Accept the 90% count threshold and reject the count immediately below."""
     # Arrange
     below_minimum = minimum - 1
