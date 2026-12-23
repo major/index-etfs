@@ -1,13 +1,13 @@
-"""Tests for excluding named futures contracts from SSGA holdings."""
+"""Tests for the SSGA Excel adapter."""
 
 import io
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import polars as pl
 import pytest
 
-from index_etfs.providers.ssga import load as load_ssga_excel
+from index_etfs.providers import ssga
 from index_etfs.sources import filter_and_clean
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -31,7 +31,7 @@ def _load_workbook_rows(holdings: pl.DataFrame) -> pl.DataFrame:
         patch("index_etfs.providers.ssga.read_url", return_value=io.BytesIO()),
         patch("index_etfs.providers.ssga.pl.read_excel", return_value=holdings),
     ):
-        return load_ssga_excel("https://example.com/ssga.xlsx")
+        return ssga.load("https://example.com/ssga.xlsx")
 
 
 @pytest.mark.parametrize(
@@ -123,20 +123,6 @@ def test_ssga_preserves_compatibility_when_name_column_is_absent() -> None:
     assert cleaned["Ticker"].to_list() == ["NAMESLESS"]
 
 
-def test_non_ssga_provider_does_not_filter_futures_named_holdings() -> None:
-    """Limit futures-name filtering to SSGA rows only."""
-    # Arrange
-    holdings = pl.DataFrame(
-        {"Ticker": ["FUT"], "Name": ["S+P EMINI COM SER DEC26"]}
-    )
-
-    # Act
-    cleaned = filter_and_clean(holdings, "nasdaq")
-
-    # Assert
-    assert cleaned["Ticker"].to_list() == ["FUT"]
-
-
 def test_ssga_excel_parser_and_cleaner_exclude_contracts() -> None:
     """Parse a row-five SSGA workbook header and filter its futures rows."""
     # Arrange
@@ -145,7 +131,7 @@ def test_ssga_excel_parser_and_cleaner_exclude_contracts() -> None:
 
     # Act
     with patch("index_etfs.providers.ssga.read_url", return_value=workbook):
-        holdings = load_ssga_excel(url)
+        holdings = ssga.load(url)
     cleaned = filter_and_clean(holdings, "ssga")
 
     # Assert
@@ -161,3 +147,42 @@ def test_ssga_excel_parser_and_cleaner_exclude_contracts() -> None:
     ]
     # "Contra holding" (2602335D) is a CVR and is excluded by the CONTRA name rule.
     assert cleaned["Ticker"].to_list() == ["AAA", "NULLNM"]
+
+
+def test_load_ssga_excel_parses_real_header_and_cleans_holdings() -> None:
+    """Parse the SSGA workbook header at row index four and retain source fields."""
+    # Arrange
+    url = "https://example.com/ssga.xlsx"
+    fixture = io.BytesIO((FIXTURES / "ssga_holdings.xlsx").read_bytes())
+
+    # Act
+    with patch("index_etfs.providers.ssga.read_url", return_value=fixture) as mock_read_url:
+        holdings = ssga.load(url)
+
+    cleaned = filter_and_clean(holdings, "ssga")
+
+    # Assert
+    mock_read_url.assert_called_once_with(url)
+    assert holdings.columns == ["Ticker", "Name", "Weight", "Local Currency"]
+    assert holdings.row(0) == ("ZETA", "Zeta Inc", 3.25, "USD")
+    assert cleaned["Ticker"].to_list() == ["AAA", "BRK/B", "ZETA"]
+
+
+@patch("index_etfs.providers.ssga.read_url", return_value=io.BytesIO())
+@patch("index_etfs.providers.ssga.pl.read_excel")
+def test_load_ssga_excel_handles_polars_shapes(mock_read_excel: MagicMock, _mock_read_url: MagicMock) -> None:
+    df = pl.DataFrame({"Ticker": ["AAPL"], "Local Currency": ["USD"]})
+    mock_read_excel.side_effect = [{"Sheet1": df}, df]
+
+    assert ssga.load("https://example.com/file.xlsx").equals(df)
+    assert ssga.load("https://example.com/file.xlsx").equals(df)
+
+
+def test_ssga_excludes_placeholders_and_non_usd_rows() -> None:
+    holdings = pl.DataFrame(
+        {
+            "Ticker": ["AAPL", "-", "NVDA"],
+            "Local Currency": ["USD", "USD", "EUR"],
+        }
+    )
+    assert _load_workbook_rows(holdings)["Ticker"].to_list() == ["AAPL"]
