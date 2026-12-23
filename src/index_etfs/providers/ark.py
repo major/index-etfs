@@ -28,7 +28,7 @@ ARK_NON_EQUITY_COMPANIES = frozenset(
 )
 
 
-def load_ark_csv(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Fetch an ARK holdings CSV and return valid equity ticker symbols only."""
     request = urllib.request.Request(url, headers={"User-Agent": ARK_USER_AGENT})
     content = fetch_bytes(request).decode("utf-8-sig")

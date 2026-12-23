@@ -7,7 +7,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.providers.globalx import load_globalx_csv
+from index_etfs.providers.globalx import load as load_globalx_csv
 
 HOLDINGS_URL = "https://www.globalxetfs.com/funds/aiq/"
 CSV_HEADER = "% of Net Assets,Ticker,Name,SEDOL,Market Price ($),Shares Held,Market Value ($)"

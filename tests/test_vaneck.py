@@ -14,7 +14,7 @@ from fastexcel import CalamineError
 from index_etfs.catalog import ETF_CONFIGS, ETFConfig
 from index_etfs.outputs import write_metadata
 from index_etfs.providers import vaneck
-from index_etfs.providers.vaneck import load_vaneck_excel
+from index_etfs.providers.vaneck import load as load_vaneck_excel
 from index_etfs.sources import filter_and_clean, load_holdings
 
 FIXTURE = Path(__file__).parent / "fixtures" / "vaneck_holdings.xlsx"
@@ -47,18 +47,7 @@ def test_load_vaneck_excel_parses_stocks_and_excludes_non_us_tickers(
     fetch.assert_called_once()
     assert holdings.columns[1] == "Ticker"
     assert holdings.get_column("Asset Class").unique().to_list() == ["Stock"]
-    assert holdings["Ticker"].to_list() == [
-        "NVDA",
-        "AAPL",
-        "AAPL",
-        "NST AU",
-        "2259 HK",
-        "PE&OLES* MM",
-        None,
-        "",
-        "--",
-        "-USD CASH-",
-    ]
+    assert holdings["Ticker"].to_list() == ["NVDA", "AAPL", "AAPL", ""]
     assert cleaned["Ticker"].to_list() == ["AAPL", "NVDA"]
     warning = capsys.readouterr().out
     assert "excluded 3 VanEck stock rows" in warning

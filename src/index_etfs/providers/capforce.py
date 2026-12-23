@@ -55,7 +55,7 @@ def _extract_holdings_json(page: str) -> object:
         raise ValueError("CapForce holdings JSON is not valid JSON") from exc
 
 
-def load_capforce_html(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Fetch a CapForce holdings page and return stripped equity tickers."""
     request = urllib.request.Request(url)
     holdings = _extract_holdings_json(fetch_bytes(request).decode("utf-8"))

@@ -72,7 +72,7 @@ def _is_true(value: str) -> bool:
     return value.strip().casefold() in {"true", "1", "yes", "y"}
 
 
-def load_tema_csv(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Discover and load Tema's current VOLT CSV, returning equity tickers only."""
     page_request = urllib.request.Request(
         url, headers={"User-Agent": SPECIALTY_USER_AGENT}

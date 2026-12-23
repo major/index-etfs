@@ -6,7 +6,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.providers.vanguard import load_vanguard_json
+from index_etfs.providers.vanguard import load as load_vanguard_json
 
 
 def _holding(ticker: str | None, security_main_type: str) -> dict:

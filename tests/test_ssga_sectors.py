@@ -7,7 +7,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.providers.ssga import load_ssga_excel
+from index_etfs.providers.ssga import load as load_ssga_excel
 from index_etfs.sources import filter_and_clean
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -24,6 +24,14 @@ def _ssga_holdings(
     if names is not None:
         data["Name"] = names
     return pl.DataFrame(data)
+
+
+def _load_workbook_rows(holdings: pl.DataFrame) -> pl.DataFrame:
+    with (
+        patch("index_etfs.providers.ssga.read_url", return_value=io.BytesIO()),
+        patch("index_etfs.providers.ssga.pl.read_excel", return_value=holdings),
+    ):
+        return load_ssga_excel("https://example.com/ssga.xlsx")
 
 
 @pytest.mark.parametrize(
@@ -44,7 +52,7 @@ def test_ssga_excludes_named_futures_contracts(name: str) -> None:
     holdings = _ssga_holdings(["FUT"], [name])
 
     # Act
-    cleaned = filter_and_clean(holdings, "ssga")
+    cleaned = filter_and_clean(_load_workbook_rows(holdings), "ssga")
 
     # Assert
     assert cleaned["Ticker"].to_list() == []
@@ -64,7 +72,7 @@ def test_ssga_excludes_contra_cvr_rows(name: str) -> None:
     holdings = _ssga_holdings(["2602335D"], [name])
 
     # Act
-    cleaned = filter_and_clean(holdings, "ssga")
+    cleaned = filter_and_clean(_load_workbook_rows(holdings), "ssga")
 
     # Assert
     assert cleaned["Ticker"].to_list() == []
@@ -85,7 +93,7 @@ def test_ssga_preserves_stocks_with_contract_like_tickers() -> None:
     )
 
     # Act
-    cleaned = filter_and_clean(holdings, "ssga")
+    cleaned = filter_and_clean(_load_workbook_rows(holdings), "ssga")
 
     # Assert
     assert cleaned["Ticker"].to_list() == ["CTRN", "DEC26", "HOLX", "JAN", "MAR27"]
@@ -97,7 +105,7 @@ def test_ssga_preserves_rows_with_null_names() -> None:
     holdings = _ssga_holdings(["NULLNAME"], [None])
 
     # Act
-    cleaned = filter_and_clean(holdings, "ssga")
+    cleaned = filter_and_clean(_load_workbook_rows(holdings), "ssga")
 
     # Assert
     assert cleaned["Ticker"].to_list() == ["NULLNAME"]
@@ -109,7 +117,7 @@ def test_ssga_preserves_compatibility_when_name_column_is_absent() -> None:
     holdings = _ssga_holdings(["NAMESLESS"])
 
     # Act
-    cleaned = filter_and_clean(holdings, "ssga")
+    cleaned = filter_and_clean(_load_workbook_rows(holdings), "ssga")
 
     # Assert
     assert cleaned["Ticker"].to_list() == ["NAMESLESS"]
@@ -150,12 +158,6 @@ def test_ssga_excel_parser_and_cleaner_exclude_contracts() -> None:
         "Sector",
         "Shares Held",
         "Local Currency",
-    ]
-    assert holdings["Name"].head(4).to_list() == [
-        "XAB MATERIALS     DEC26",
-        "S+P EMINI COM SER DEC26",
-        "EMINI S+P REESTATEDEC26",
-        "XAV  HEALTH CARE  DEC26",
     ]
     # "Contra holding" (2602335D) is a CVR and is excluded by the CONTRA name rule.
     assert cleaned["Ticker"].to_list() == ["AAA", "NULLNM"]

@@ -5,7 +5,7 @@ from unittest.mock import patch
 import polars as pl
 import pytest
 
-from index_etfs.providers.firsttrust import load_firsttrust_html
+from index_etfs.providers.firsttrust import load as load_firsttrust_html
 
 HOLDINGS_PAGE = """
 <html><body>

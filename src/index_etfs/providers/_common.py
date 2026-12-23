@@ -1,7 +1,9 @@
-"""Shared HTTP helpers for provider loaders that read plain URLs."""
+"""Shared HTTP and schema helpers for provider adapters."""
 
 import io
 import urllib.request
+
+import polars as pl
 
 from ..http import fetch_bytes
 
@@ -16,3 +18,11 @@ def read_url(url: str) -> io.BytesIO:
     """Read a URL with browser-ish headers."""
     request = urllib.request.Request(url, headers=FIREFOX_HEADERS)
     return io.BytesIO(fetch_bytes(request))
+
+
+def require_ticker_column(df: pl.DataFrame) -> None:
+    """Require a string Ticker column before running ticker expressions."""
+    if "Ticker" not in df.columns:
+        raise ValueError("Holdings data is missing the required 'Ticker' column")
+    if df.schema["Ticker"] != pl.String:
+        raise ValueError(f"Ticker column must have string dtype, got {df.schema['Ticker']}")

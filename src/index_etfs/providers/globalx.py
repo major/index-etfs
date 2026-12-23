@@ -24,7 +24,7 @@ EXPECTED_COLUMNS = [
 TICKER_PATTERN = re.compile(r"^[A-Z][A-Z0-9]*(?:[.-][A-Z])?$")
 
 
-def load_globalx_csv(url: str) -> pl.DataFrame:
+def load(url: str) -> pl.DataFrame:
     """Load Global X holdings from the newest CSV snapshot available this week."""
     path_parts = urllib.parse.urlsplit(url).path.strip("/").split("/")
     try:
