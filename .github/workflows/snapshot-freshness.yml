@@ -1,0 +1,33 @@
+name: Snapshot freshness
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: Check published snapshot age
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out published data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Alert if the snapshot is stale
+        run: |
+          if ! age=$(jq -er 'now - (.generated_at | fromdateiso8601) | floor' metadata/latest.json); then
+            echo '::error file=metadata/latest.json::Published snapshot date is missing or invalid.'
+            exit 1
+          fi
+          if (( age > 48 * 60 * 60 )); then
+            echo '::error file=metadata/latest.json::Published ETF snapshot is more than 48 hours old.'
+            exit 1
+          fi
+          echo "Published ETF snapshot age: $((age / 3600)) hours."

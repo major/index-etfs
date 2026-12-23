@@ -123,7 +123,7 @@ uv run get-holdings
 
 That rewrites `tickers/*.txt` from the latest available holdings data.
 
-A full refresh fetches and validates every source. Repeated ticker rows are reported and collapsed before count validation. The `etfs` object in `metadata/latest.json` is keyed by ETF symbol.
+A full refresh fetches and validates every source, then reports any failed ETFs together with their providers. Repeated ticker rows are reported and collapsed before count validation. The `etfs` object in `metadata/latest.json` is keyed by ETF symbol. The [snapshot freshness workflow](https://github.com/major/index-etfs/actions/workflows/snapshot-freshness.yml) fails if the published snapshot is more than 48 hours old.
 
 Ticker files and metadata are prepared in a temporary directory before publication. Fetch, validation, or preparation failures leave existing outputs unchanged. Publication replaces individual files with metadata last; it is not crash-atomic, does not roll back replacement failures, and does not coordinate concurrent runs. The single-ETF Python API keeps its existing immediate-write behavior.
 
