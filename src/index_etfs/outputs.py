@@ -1,18 +1,20 @@
 """Write ticker and metadata outputs."""
 
 import json
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 
 import polars as pl
 
-from .catalog import ETF_CONFIGS, effective_minimum_count
+from .catalog import ETFConfig, effective_minimum_count
 
 
 def write_metadata(
     results: dict[str, int],
     output_dir: Path | None = None,
     *,
+    configs: Mapping[str, ETFConfig],
     details: dict[str, dict] | None = None,
 ) -> None:
     """Write the latest generated counts, source URLs, and ETF details."""
@@ -35,7 +37,7 @@ def write_metadata(
                 **(details or {}).get(symbol, {}),
             }
             for symbol, count in results.items()
-            for config in [ETF_CONFIGS[symbol]]
+            for config in [configs[symbol]]
         },
     }
 

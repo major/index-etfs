@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from index_etfs import catalog, holdings, http, outputs
+from index_etfs import holdings, http
 from index_etfs.catalog import ETFConfig
 
 
@@ -37,11 +37,6 @@ def test_full_refresh_handles_fifteen_overlapping_indexes(
         {ticker for tickers in tickers_by_symbol.values() for ticker in tickers}
     )
     assert len(ticker_union) == 230
-
-    monkeypatch.setattr(catalog, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(holdings, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(outputs, "ETF_CONFIGS", configs)
-    monkeypatch.chdir(tmp_path)
 
     events: list[tuple[str, str]] = []
 
@@ -75,7 +70,7 @@ def test_full_refresh_handles_fifteen_overlapping_indexes(
     monkeypatch.setattr(urllib.request, "urlopen", mock_urlopen)
     monkeypatch.setattr(http.time, "sleep", fail_on_sleep)
 
-    holdings.main()
+    holdings.refresh(configs, tmp_path)
 
     assert events == [
         ("GET", config.url) for config in configs.values()

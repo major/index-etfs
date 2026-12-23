@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 import polars as pl
 import pytest
 
-from index_etfs import catalog, holdings, outputs
+from index_etfs import catalog, holdings
 from index_etfs.catalog import ETFConfig, validate_count
 from index_etfs.holdings import get_etf_holdings
 from index_etfs.outputs import save_holdings, write_metadata
@@ -290,9 +290,9 @@ def test_save_holdings_writes_ticker_output_without_watchlists(tmp_path: Path) -
 def test_write_metadata(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Write metadata to the requested path or the current working directory."""
     # Arrange / Act
-    write_metadata({"spy": 503}, tmp_path)
+    write_metadata({"spy": 503}, tmp_path, configs=catalog.ETF_CONFIGS)
     monkeypatch.chdir(tmp_path)
-    write_metadata({"qqq": 100})
+    write_metadata({"qqq": 100}, configs=catalog.ETF_CONFIGS)
 
     # Assert
     metadata = json.loads((tmp_path / "metadata" / "latest.json").read_text())
@@ -318,6 +318,7 @@ def test_write_metadata_includes_membership_changes_by_etf_symbol(
     write_metadata(
         {"spy": 503},
         tmp_path,
+        configs=catalog.ETF_CONFIGS,
         details={"spy": {"membership_changes": membership_changes}},
     )
 
@@ -353,10 +354,10 @@ def test_get_etf_holdings_rejects_unknown_symbol() -> None:
 
 def test_validate_count_rejects_empty_and_tiny_results() -> None:
     with pytest.raises(ValueError, match="zero rows"):
-        validate_count("spy", 0)
+        validate_count("spy", catalog.ETF_CONFIGS["spy"], 0)
     with pytest.raises(ValueError, match="expected at least"):
-        validate_count("iwm", 1799)
-    validate_count("iwm", 1800)
+        validate_count("iwm", catalog.ETF_CONFIGS["iwm"], 1799)
+    validate_count("iwm", catalog.ETF_CONFIGS["iwm"], 1800)
 
 
 def test_validate_count_uses_explicit_floor_for_volatile_small_subset() -> None:
@@ -365,11 +366,12 @@ def test_validate_count_uses_explicit_floor_for_volatile_small_subset() -> None:
     lit_actual_count = 6
 
     # Act / Assert
-    validate_count("lit", lit_actual_count)
+    config = catalog.ETF_CONFIGS["lit"]
+    validate_count("lit", config, lit_actual_count)
     with pytest.raises(ValueError, match="expected at least 6"):
-        validate_count("lit", 5)
+        validate_count("lit", config, 5)
     with pytest.raises(ValueError, match="zero rows"):
-        validate_count("lit", 0)
+        validate_count("lit", config, 0)
 
 
 def test_write_metadata_reports_lit_floor_without_changing_expectation(
@@ -380,7 +382,7 @@ def test_write_metadata_reports_lit_floor_without_changing_expectation(
     results = {"lit": 6, "smh": 25}
 
     # Act
-    write_metadata(results, tmp_path)
+    write_metadata(results, tmp_path, configs=catalog.ETF_CONFIGS)
 
     # Assert
     etfs = json.loads((tmp_path / "metadata" / "latest.json").read_text())["etfs"]
@@ -398,12 +400,13 @@ def test_validate_count_default_minimum_boundary(symbol: str, minimum: int) -> N
     below_minimum = minimum - 1
 
     # Act / Assert
+    config = catalog.ETF_CONFIGS[symbol]
     with pytest.raises(ValueError, match=f"expected at least {minimum}"):
-        validate_count(symbol, below_minimum)
-    assert validate_count(symbol, minimum) is None
+        validate_count(symbol, config, below_minimum)
+    assert validate_count(symbol, config, minimum) is None
 
 
-def test_main_fetches_each_etf_and_publishes_membership_diagnostics(
+def test_refresh_fetches_each_etf_and_publishes_membership_diagnostics(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The full refresh fetches providers and records only membership diagnostics."""
@@ -412,9 +415,6 @@ def test_main_fetches_each_etf_and_publishes_membership_diagnostics(
         "beta": ETFConfig("https://example.com/beta", "nasdaq", 2),
     }
     # Arrange
-    monkeypatch.setattr(catalog, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(holdings, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(outputs, "ETF_CONFIGS", configs)
     events: list[str] = []
 
     def load(config: ETFConfig) -> pl.DataFrame:
@@ -428,10 +428,9 @@ def test_main_fetches_each_etf_and_publishes_membership_diagnostics(
         return pl.DataFrame({"Ticker": tickers})
 
     monkeypatch.setattr(holdings, "load_holdings", load)
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
 
     # Act
-    holdings.main()
+    holdings.refresh(configs, tmp_path)
 
     # Assert
     assert events == ["fetch:alpha", "fetch:beta"]

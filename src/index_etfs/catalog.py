@@ -415,11 +415,8 @@ MARKET_GROUP_EXCLUSIONS = frozendict(
 )
 
 
-def validate_catalog(configs: Mapping[str, ETFConfig] | None = None) -> None:
+def validate_catalog(configs: Mapping[str, ETFConfig]) -> None:
     """Validate ETF symbols, providers, expected counts, and source URLs."""
-    if configs is None:
-        configs = ETF_CONFIGS
-
     for symbol, config in configs.items():
         if not isinstance(config, ETFConfig):
             raise ValueError(  # noqa: TRY004  # Catalog validation consistently raises ValueError.
@@ -490,12 +487,12 @@ def effective_minimum_count(config: ETFConfig) -> int:
     return math.ceil(config.expected_count * MIN_EXPECTED_RATIO)
 
 
-def validate_count(symbol: str, count: int) -> None:
+def validate_count(symbol: str, config: ETFConfig, count: int) -> None:
     """Fail closed on empty or suspiciously small source data."""
     if count == 0:
         raise ValueError(f"{symbol.upper()} returned zero rows")
 
-    minimum = effective_minimum_count(ETF_CONFIGS[symbol])
+    minimum = effective_minimum_count(config)
     if count < minimum:
         raise ValueError(
             f"{symbol.upper()} returned {count} rows; expected at least {minimum}"

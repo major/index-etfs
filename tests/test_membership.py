@@ -6,7 +6,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from index_etfs import catalog, holdings, outputs
+from index_etfs import holdings
 from index_etfs.catalog import ETFConfig
 from index_etfs.changes import compare_membership
 
@@ -129,15 +129,12 @@ def test_compare_membership_propagates_read_errors(
         compare_membership(["AAPL"], baseline_path)
 
 
-def test_main_writes_membership_diagnostics_after_fetching(
+def test_refresh_writes_membership_diagnostics_after_fetching(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Include prior membership in metadata during a successful full refresh."""
     # Arrange
     configs = {"alpha": ETFConfig("https://example.com/alpha", "nasdaq", 2)}
-    monkeypatch.setattr(catalog, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(holdings, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(outputs, "ETF_CONFIGS", configs)
     ticker_path = tmp_path / "tickers" / "alpha.txt"
     ticker_path.parent.mkdir(parents=True)
     ticker_path.write_text("KEEP\nOLD\n", encoding="utf-8")
@@ -157,10 +154,9 @@ def test_main_writes_membership_diagnostics_after_fetching(
 
     monkeypatch.setattr(holdings, "load_holdings", load)
     monkeypatch.setattr(holdings, "compare_membership", compare_and_record)
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
 
     # Act
-    holdings.main()
+    holdings.refresh(configs, tmp_path)
 
     # Assert
     metadata = json.loads((tmp_path / "metadata" / "latest.json").read_text())
@@ -178,15 +174,12 @@ def test_main_writes_membership_diagnostics_after_fetching(
     assert ticker_path.read_text(encoding="utf-8") == "KEEP\nNEW\n"
 
 
-def test_main_metadata_write_failure_preserves_tickers_and_metadata(
+def test_refresh_metadata_write_failure_preserves_tickers_and_metadata(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Do not publish ticker changes when staged metadata writing fails."""
     # Arrange
     configs = {"alpha": ETFConfig("https://example.com/alpha", "nasdaq", 2)}
-    monkeypatch.setattr(catalog, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(holdings, "ETF_CONFIGS", configs)
-    monkeypatch.setattr(outputs, "ETF_CONFIGS", configs)
     ticker_path = tmp_path / "tickers" / "alpha.txt"
     ticker_path.parent.mkdir(parents=True)
     ticker_path.write_text("OLD\nKEEP\n", encoding="utf-8")
@@ -204,13 +197,12 @@ def test_main_metadata_write_failure_preserves_tickers_and_metadata(
 
     monkeypatch.setattr(holdings, "load_holdings", load)
     monkeypatch.setattr(holdings, "write_metadata", fail_metadata_write)
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
     original_tickers = ticker_path.read_text(encoding="utf-8")
     original_metadata = metadata_path.read_text(encoding="utf-8")
 
     # Act and assert
     with pytest.raises(RuntimeError, match="metadata write failed"):
-        holdings.main()
+        holdings.refresh(configs, tmp_path)
 
     assert ticker_path.read_text(encoding="utf-8") == original_tickers
     assert metadata_path.read_text(encoding="utf-8") == original_metadata
