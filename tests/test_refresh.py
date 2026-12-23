@@ -95,31 +95,47 @@ def test_refresh_failures_preserve_existing_generated_files(
 
         monkeypatch.setattr(holdings, "write_metadata", fail_metadata)
 
-    with pytest.raises(error, match=message):
+    expectation = (
+        pytest.raises(error, match=message)
+        if failure == "staging"
+        else pytest.RaisesGroup(pytest.RaisesExc(error, match=message))
+    )
+    with expectation:
         holdings.main()
 
     assert _generated_snapshot(tmp_path) == expected
     _assert_no_staging_directories(tmp_path)
 
 
-def test_first_refresh_failure_leaves_no_generated_files(
+def test_refresh_reports_all_failed_feeds_without_publishing(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     small_catalog: dict[str, ETFConfig],
 ) -> None:
-    """A first provider failure leaves generated output paths absent."""
-    monkeypatch.setattr(holdings.Path, "cwd", lambda: tmp_path)
+    """An early provider failure does not hide a later count failure."""
+    expected = _seed_outputs(tmp_path)
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    monkeypatch.chdir(tmp_path)
+    small_catalog["beta"] = ETFConfig("https://example.com/beta", "ssga", 2)
 
-    def fail_provider(_config: ETFConfig) -> pl.DataFrame:
-        """Simulate an unavailable provider during the first refresh."""
-        raise OSError("offline")
+    def load(config: ETFConfig) -> pl.DataFrame:
+        if config.provider == "nasdaq":
+            raise OSError("offline")
+        return pl.DataFrame({"Ticker": ["BBB"], "Local Currency": ["USD"]})
 
-    monkeypatch.setattr(holdings, "load_holdings", fail_provider)
+    monkeypatch.setattr(holdings, "load_holdings", load)
 
-    with pytest.raises(OSError, match="offline"):
+    with pytest.RaisesGroup(
+        pytest.RaisesExc(OSError, match="offline"),
+        pytest.RaisesExc(ValueError, match="BETA returned 1 rows; expected at least 2"),
+    ):
         holdings.main()
 
-    assert _generated_snapshot(tmp_path) == {}
+    report = summary.read_text()
+    assert "| ALPHA | nasdaq | `OSError` |" in report
+    assert "| BETA | ssga | `ValueError` |" in report
+    assert _generated_snapshot(tmp_path) == expected
     _assert_no_staging_directories(tmp_path)
 
 
@@ -145,7 +161,10 @@ def test_duplicate_heavy_source_fails_validation_before_membership_or_publicatio
     monkeypatch.setattr(holdings, "load_holdings", load)
     monkeypatch.setattr(holdings, "compare_membership", fail_if_membership_is_checked)
 
-    with pytest.raises(ValueError, match="expected at least 3"):
+    with pytest.RaisesGroup(
+        pytest.RaisesExc(ValueError, match="ALPHA returned 1 rows; expected at least 3"),
+        pytest.RaisesExc(ValueError, match="BETA returned 1 rows; expected at least 2"),
+    ):
         holdings.main()
 
     assert _generated_snapshot(tmp_path) == expected

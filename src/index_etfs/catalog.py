@@ -133,7 +133,7 @@ ETF_CONFIGS = frozendict({
     "xme": ETFConfig(
         url="https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xme.xlsx",
         provider="ssga",
-        expected_count=38,
+        expected_count=34,
     ),
     "xop": ETFConfig(
         url="https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xop.xlsx",

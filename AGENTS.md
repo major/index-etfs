@@ -41,6 +41,7 @@ tickers/*.txt                plain ticker outputs, one ticker per line
 metadata/*.json              latest counts/timestamps; `etfs` keyed by ETF symbol
 .github/workflows/ci.yml     lint + tests on PR/push
 .github/workflows/data-refresh.yml   scheduled/manual data refresh and commit
+.github/workflows/snapshot-freshness.yml  alerts on stale published metadata
 ```
 
 ## Commands

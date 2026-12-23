@@ -1,5 +1,6 @@
 """📊 Extract ticker symbols from index ETFs."""
 
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -62,10 +63,27 @@ def main() -> None:
     output_dir = Path.cwd()
     results: dict[str, pl.DataFrame] = {}
 
-    for symbol in ETF_CONFIGS:
-        print(f"📥 Fetching and validating {symbol.upper()}...")
-        results[symbol] = _fetch_holdings(symbol)
-        print(f"  ✅ {symbol.upper()} ready ({len(results[symbol])} rows)")
+    failures: list[tuple[str, str, Exception]] = []
+    for symbol, config in ETF_CONFIGS.items():
+        label = symbol.upper()
+        print(f"📥 Fetching and validating {label} ({config.provider})...")
+        try:
+            df = results[symbol] = _fetch_holdings(symbol)
+        # Feed failures are aggregated and re-raised before any publication.
+        except Exception as error:  # noqa: BLE001
+            error.add_note(f"ETF: {label}; provider: {config.provider}")
+            failures.append((label, config.provider, error))
+            continue
+        print(f"  ✅ {label} ready ({len(df)} rows)")
+
+    if failures:
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with Path(summary).open("a", encoding="utf-8") as report:
+                report.write("### ETF refresh failed — snapshot not changed\n\n")
+                report.write("| ETF | Provider | Failure type |\n| --- | --- | --- |\n")
+                for label, provider, error in failures:
+                    report.write(f"| {label} | {provider} | `{type(error).__name__}` |\n")
+        raise ExceptionGroup("ETF refresh failed; no files published", [e for _, _, e in failures])
 
     membership_changes = {
         symbol: compare_membership(

@@ -5,15 +5,17 @@ on:
       - cron: '0 8 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: etf-data-refresh
+
 permissions:
-  actions: write
   contents: write
-  id-token: write
 
 jobs:
   update:
     name: Update ETF data
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,19 +31,20 @@ jobs:
           enable-cache: true
 
       - name: Install the project
-        run: uv sync --locked --all-extras --dev
+        run: uv sync --locked --no-dev
 
       - name: Update ETF data
-        run: uv run get-holdings
+        run: uv run --no-sync get-holdings
 
       - name: Commit and push if it changed
         run: |-
           git config user.name "Major Hayden"
           git config user.email "major@mhtx.net"
-          git add tickers/*.txt metadata/*.json README.md
+          git add tickers/*.txt metadata/*.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
           timestamp=$(date -u)
-          git commit -m "Updating ETF data: ${timestamp}" || exit 0
-          git clean -fxd
-          git status
+          git commit -m "Updating ETF data: ${timestamp}"
           git pull --rebase
           git push
