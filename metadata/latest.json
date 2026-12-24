@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:30:10Z",
+  "generated_at": "2026-12-24T15:25:40Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -458,7 +458,7 @@
       }
     },
     "soxx": {
-      "count": 36,
+      "count": 35,
       "expected_count": 34,
       "minimum_count": 31,
       "source": "soxx",
@@ -468,9 +468,11 @@
         "baseline_available": true,
         "previous_count": 36,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "XTSLA"
+        ]
       }
     },
     "igv": {
@@ -490,7 +492,7 @@
       }
     },
     "ibb": {
-      "count": 252,
+      "count": 251,
       "expected_count": 242,
       "minimum_count": 218,
       "source": "ibb",
@@ -500,9 +502,11 @@
         "baseline_available": true,
         "previous_count": 252,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "CLLS"
+        ]
       }
     },
     "ihi": {
