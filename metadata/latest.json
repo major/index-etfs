@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:25:40Z",
+  "generated_at": "2026-12-25T15:28:40Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -466,13 +466,11 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 36,
+        "previous_count": 35,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "XTSLA"
-        ]
+        "removed_tickers": []
       }
     },
     "igv": {
@@ -500,13 +498,11 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 252,
+        "previous_count": 251,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added_tickers": [],
-        "removed_tickers": [
-          "CLLS"
-        ]
+        "removed_tickers": []
       }
     },
     "ihi": {
@@ -935,10 +931,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 110,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "HIF7"
+        ],
+        "removed_tickers": [
+          "HIZ6"
+        ]
       }
     },
     "volt": {
