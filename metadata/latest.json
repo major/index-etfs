@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T15:28:40Z",
+  "generated_at": "2026-12-26T14:40:36Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -931,14 +931,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 110,
-        "added_count": 1,
-        "removed_count": 1,
-        "added_tickers": [
-          "HIF7"
-        ],
-        "removed_tickers": [
-          "HIZ6"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "volt": {
